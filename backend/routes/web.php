@@ -5,6 +5,7 @@ use App\Http\Controllers\SafariController;
 use App\Http\Controllers\ScanController;
 use App\Http\Controllers\ScannerController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DemoController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -19,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [ScannerController::class, 'index'])->name('scanner');
     Route::post('/scan', [ScanController::class, 'store'])->name('scan');
     Route::post('/scan/demo', [ScanController::class, 'demo'])->name('scan.demo');
+    Route::get('/demo', [DemoController::class, 'index'])->name('demo.index');
     Route::get('/safari', [SafariController::class, 'index'])->name('safari');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
 });

@@ -35,6 +35,9 @@
         ['label' => 'Safari',  'url' => url('/safari'),  'active' => request()->is('safari*'),   'icon' => 'medal'],
         ['label' => 'History', 'url' => url('/history'), 'active' => request()->is('history*'),  'icon' => 'clock-rotate-left'],
     ];
+    if (config('zoolens.demo_mode')) {
+        $navItems[] = ['label' => 'Demo', 'url' => url('/demo'), 'active' => request()->is('demo*'), 'icon' => 'flask'];
+    }
 @endphp
 
 {{-- ===== NAVBAR ===== --}}
