@@ -37,7 +37,8 @@ class ScanController extends Controller
         return $this->respond($request->user(), $aiResult, $factsheets, $collection);
     }
 
-    public function demo(Request $request, FactsheetService $factsheets, CollectionService $collection) {
+    public function demo(Request $request, FactsheetService $factsheets, CollectionService $collection)
+    {
         abort_unless(config('zoolens.demo_mode'), 404);
 
         $data = $request->validate([
@@ -59,7 +60,13 @@ class ScanController extends Controller
         return $this->respond($request->user(), $aiResult, $factsheets, $collection, true);
     }
 
-    private function respond(User $user,array $aiResult,FactsheetService $factsheets,CollectionService $collection,bool $demo = false): JsonResponse {
+    private function respond(
+        User $user,
+        array $aiResult,
+        FactsheetService $factsheets,
+        CollectionService $collection,
+        bool $demo = false
+    ): JsonResponse {
         $detections = [];
 
         foreach ($aiResult['detections'] as $detection) {
@@ -69,13 +76,18 @@ class ScanController extends Controller
                 continue;
             }
 
-            $outcome = $collection->record(
-                $user,
-                $animal,
-                $detection,
-                $aiResult['image_width'],
-                $aiResult['image_height']
-            );
+            // Mode demo hanya tampilan: tidak disimpan ke History maupun koleksi.
+            if ($demo) {
+                $outcome = ['is_new_discovery' => false, 'badge' => null];
+            } else {
+                $outcome = $collection->record(
+                    $user,
+                    $animal,
+                    $detection,
+                    $aiResult['image_width'],
+                    $aiResult['image_height']
+                );
+            }
 
             $detections[] = [
                 'class_id' => $detection['class_id'],

@@ -27,19 +27,23 @@ class DemoModeTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_demo_returns_labeled_sample_and_updates_collection(): void
+    public function test_demo_returns_labeled_sample_without_saving(): void
     {
         config(['zoolens.demo_mode' => true]);
         $this->seed(AnimalSeeder::class);
+        $user = User::factory()->create();
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($user)
             ->postJson('/scan/demo', ['sample' => 'elephant'])
             ->assertOk()
             ->assertJsonPath('status', 'success')
             ->assertJsonPath('demo', true)
             ->assertJsonPath('detections.0.animal.common_name', 'Elephant')
-            ->assertJsonPath('detections.0.is_new_discovery', true)
-            ->assertJsonPath('progress.collected', 1);
+            ->assertJsonPath('detections.0.is_new_discovery', false)
+            ->assertJsonPath('detections.0.badge', null)
+            ->assertJsonPath('progress.collected', 0);
+
+        $this->assertSame(0, $user->detections()->count());
     }
 
     public function test_unknown_demo_sample_is_rejected(): void
@@ -75,9 +79,10 @@ class DemoModeTest extends TestCase
             ->assertJsonPath('demo_available', false);
     }
 
-    public function test_real_scan_is_marked_as_not_demo(): void
+    public function test_real_scan_is_marked_as_not_demo_and_is_saved(): void
     {
         $this->seed(AnimalSeeder::class);
+        $user = User::factory()->create();
         Http::fake(['*' => Http::response([
             'image_width' => 1280,
             'image_height' => 960,
@@ -86,9 +91,11 @@ class DemoModeTest extends TestCase
             ],
         ])]);
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($user)
             ->postJson('/scan', ['image' => UploadedFile::fake()->image('foto.jpg')])
             ->assertOk()
             ->assertJsonPath('demo', false);
+
+        $this->assertGreaterThan(0, $user->detections()->count());
     }
 }

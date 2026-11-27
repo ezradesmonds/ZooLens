@@ -198,3 +198,5 @@ Dikembalikan saat FastAPI tidak bisa dihubungi (mati, timeout, atau membalas err
 * `422 Unprocessable Entity`: nilai `sample` tidak dikenal.
 
 *Catatan: Unggah foto sembarang ke `/scan` tetap mengembalikan 503 saat AI tidak berjalan; mode demo hanya melalui `/scan/demo`.*
+
+Mode demo hanya menampilkan hasil contoh. Hasilnya tidak disimpan ke History maupun koleksi Safari, sehingga `is_new_discovery` selalu `false`, `badge` selalu `null`, dan `progress` menunjukkan kondisi koleksi saat ini tanpa perubahan.
