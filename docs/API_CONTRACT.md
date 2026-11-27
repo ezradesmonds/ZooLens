@@ -108,6 +108,7 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
 ```json
 {
   "status": "success",
+  "demo": false,
   "image": {
     "width": 1280,
     "height": 960
@@ -121,14 +122,14 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
         "id": 1,
         "common_name": "Elephant",
         "scientific_name": "Elephas maximus",
-        "habitat": "Hutan tropis dan sabana",
-        "diet": "Herbivora",
-        "iucn_status": "Endangered"
+        "habitat": "Hutan tropis, hutan sekunder, dan padang rumput di Asia Selatan dan Tenggara.",
+        "diet": "Herbivora: rumput, daun, ranting, kulit kayu, dan buah.",
+        "iucn_status": "EN"
       },
       "is_new_discovery": true,
       "badge": {
-        "name": "Lencana Gajah",
-        "description": "Berhasil menemukan Gajah.",
+        "name": "Lencana Elephant",
+        "description": "Berhasil menemukan Elephant.",
         "icon": "elephant"
       }
     }
@@ -140,6 +141,8 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
   }
 }
 ```
+
+*Catatan: `badge.icon` berisi kunci satwa (huruf kecil, sama dengan label model) yang dipakai view untuk memilih ikon. `iucn_status` berisi kode IUCN (EN, VU, NT, dan seterusnya).*
 
 **Response Tidak Ada Satwa yang Dikenali (HTTP 422 Unprocessable Entity):**
 ```json
@@ -161,12 +164,37 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
 
 **Response AI Service Tidak Tersedia (HTTP 503 Service Unavailable):**
 
-Dikembalikan saat FastAPI tidak bisa dihubungi (mati, timeout, atau membalas error). Tidak ada fallback mock.
+Dikembalikan saat FastAPI tidak bisa dihubungi (mati, timeout, atau membalas error). Tidak ada fallback mock. Field `demo_available` bernilai `true` hanya jika `DEMO_MODE=true`, agar UI dapat menawarkan mode demo (lihat 4.2).
 
 ```json
 {
   "status": "error",
   "code": "ai_unavailable",
-  "message": "Error 503: backend FastAPI sedang down."
+  "message": "Error 503: backend FastAPI sedang down.",
+  "demo_available": false
 }
 ```
+
+### 4.2. Mode Demo (hanya jika `DEMO_MODE=true`)
+* **Method:** `POST`
+* **Path:** `/scan/demo`
+* **Content-Type:** `application/json`
+* **Deskripsi:** Mengembalikan hasil contoh yang sudah disiapkan untuk presentasi jika FastAPI/model tidak berjalan. Ini bukan hasil deteksi AI dan harus selalu diberi label "Demo" di UI. Lencana dan progres tetap tersimpan untuk pengguna yang login.
+
+**Request Body:**
+* `sample`: salah satu dari `elephant`, `giraffe`, `zebra`, `tiger`, `rhinoceros`.
+
+**Response Sukses (HTTP 200 OK):** sama seperti `/scan`, dengan `demo` bernilai `true` dan tambahan `message`:
+```json
+{
+  "status": "success",
+  "demo": true,
+  "message": "Mode demo: ini hasil contoh, bukan deteksi AI."
+}
+```
+
+**Error Responses:**
+* `404 Not Found`: `DEMO_MODE` tidak aktif.
+* `422 Unprocessable Entity`: nilai `sample` tidak dikenal.
+
+*Catatan: Unggah foto sembarang ke `/scan` tetap mengembalikan 503 saat AI tidak berjalan; mode demo hanya melalui `/scan/demo`.*

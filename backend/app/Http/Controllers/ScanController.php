@@ -4,10 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\AiServiceException;
 use App\Http\Requests\ScanRequest;
+use App\Models\User;
 use App\Services\CollectionService;
 use App\Services\FactsheetService;
 use App\Services\FastApiClient;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class ScanController extends Controller
 {
@@ -26,9 +30,36 @@ class ScanController extends Controller
                 'status' => 'error',
                 'code' => 'ai_unavailable',
                 'message' => 'Error 503: backend FastAPI sedang down.',
+                'demo_available' => (bool) config('zoolens.demo_mode'),
             ], 503);
         }
 
+        return $this->respond($request->user(), $aiResult, $factsheets, $collection);
+    }
+
+    public function demo(Request $request, FactsheetService $factsheets, CollectionService $collection) {
+        abort_unless(config('zoolens.demo_mode'), 404);
+
+        $data = $request->validate([
+            'sample' => ['required', Rule::in(array_keys(config('zoolens.demo_samples')))],
+        ]);
+
+        $sample = config('zoolens.demo_samples.' . $data['sample']);
+
+        $aiResult = [
+            'image_width' => config('zoolens.demo_image.width'),
+            'image_height' => config('zoolens.demo_image.height'),
+            'detections' => [[
+                'class_id' => $sample['class_id'],
+                'confidence' => $sample['confidence'],
+                'bbox' => $sample['bbox'],
+            ]],
+        ];
+
+        return $this->respond($request->user(), $aiResult, $factsheets, $collection, true);
+    }
+
+    private function respond(User $user,array $aiResult,FactsheetService $factsheets,CollectionService $collection,bool $demo = false): JsonResponse {
         $detections = [];
 
         foreach ($aiResult['detections'] as $detection) {
@@ -39,7 +70,7 @@ class ScanController extends Controller
             }
 
             $outcome = $collection->record(
-                $request->user(),
+                $user,
                 $animal,
                 $detection,
                 $aiResult['image_width'],
@@ -64,14 +95,21 @@ class ScanController extends Controller
             ], 422);
         }
 
-        return response()->json([
+        $response = [
             'status' => 'success',
+            'demo' => $demo,
             'image' => [
                 'width' => $aiResult['image_width'],
                 'height' => $aiResult['image_height'],
             ],
             'detections' => $detections,
-            'progress' => $collection->progress($request->user()),
-        ]);
+            'progress' => $collection->progress($user),
+        ];
+
+        if ($demo) {
+            $response['message'] = 'Mode demo: ini hasil contoh, bukan deteksi AI.';
+        }
+
+        return response()->json($response);
     }
 }

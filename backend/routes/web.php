@@ -18,6 +18,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/', [ScannerController::class, 'index'])->name('scanner');
     Route::post('/scan', [ScanController::class, 'store'])->name('scan');
+    Route::post('/scan/demo', [ScanController::class, 'demo'])->name('scan.demo');
     Route::get('/safari', [SafariController::class, 'index'])->name('safari');
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
 });
+
+
