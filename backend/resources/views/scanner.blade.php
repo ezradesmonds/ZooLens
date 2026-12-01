@@ -393,7 +393,13 @@
             show(el.btnOpenFact);
             openFactsheet();
         } catch (err) {
-            showError('Gagal memproses gambar', (err && err.message) || 'Terjadi kesalahan saat mendeteksi satwa.', runDetection);
+            if (err && err.code === 'no_animal_detected') {
+                const names = Object.values(FACTS).map((f) => f.name).join(', ');
+                showError('Satwa tidak ada di daftar ZooLens',
+                    'Satwa pada foto ini belum bisa dikenali. ZooLens baru mengenali: ' + names + '.');
+            } else {
+                showError('Gagal memproses gambar', (err && err.message) || 'Terjadi kesalahan saat mendeteksi satwa.', runDetection);
+            }
         } finally {
             detecting = false;
             setLoading(false);
@@ -442,11 +448,15 @@
         });
         if (!res.ok) {
             let msg = 'Server mengembalikan status ' + res.status + '. Coba lagi beberapa saat.';
+            let code = null;
             try {
                 const errJson = await res.json();
                 if (errJson.message) msg = errJson.message;
+                if (errJson.code) code = errJson.code;
             } catch (_) {}
-            throw new Error(msg);
+            const err = new Error(msg);
+            err.code = code;
+            throw err;
         }
         const data = await res.json();
 
