@@ -28,7 +28,7 @@ Dokumen kontrak resmi antarmuka data (API Contract) antara **Laravel Backend** d
 
 ## 2. Kelas Satwa Terpadu (Unified Class Mapping)
 
-Model inferensi mengeluarkan `class_id` numerik 0–5. Kelas 0–4 adalah satwa dan ada di database backend, sedangkan kelas 5 adalah kelas "unknown" untuk objek yang tidak dikenali:
+Model inferensi mengeluarkan `class_id` numerik 0–5. Kelas 0–4 adalah satwa dan ada di database backend, sedangkan kelas 5 (`non_class`) adalah kelas penampung untuk objek yang tidak dikenali:
 
 | Class ID | Nama Label (English) | Nama Satwa (Indonesia) | Status di Baseline COCO |
 | :---: | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ Model inferensi mengeluarkan `class_id` numerik 0–5. Kelas 0–4 adalah satwa 
 | `4` | `rhinoceros` | Badak | Custom Fine-tune |
 | `5` | `non_class` | Tidak dikenal (bukan satwa) | Custom (kelas penampung) |
 
-FastAPI saat ini tidak mengirim deteksi kelas 5 (dibuang di `ai-service`), sehingga foto non-satwa menghasilkan `detections` kosong. Jika suatu saat kelas 5 dikirim, backend mengabaikannya bersama `class_id` lain yang tidak ada di tabel `animals`.
+FastAPI mengirim deteksi kelas 5 (`non_class`) apa adanya, dan backend mengabaikannya bersama `class_id` lain yang tidak ada di tabel `animals`.
 
 ---
 
@@ -56,7 +56,7 @@ FastAPI saat ini tidak mengirim deteksi kelas 5 (dibuang di `ai-service`), sehin
   "status": "ok",
   "service": "zoolens-ai",
   "model_configured": true,
-  "model_path": "yolo11n.pt"
+  "model_path": "best.pt"
 }
 ```
 
@@ -86,7 +86,7 @@ FastAPI saat ini tidak mengirim deteksi kelas 5 (dibuang di `ai-service`), sehin
 }
 ```
 
-*Catatan: Jika tidak ada satwa yang terdeteksi, `detections` mengembalikan array kosong `[]`. Deteksi kelas `non_class` (`class_id` 5) dibuang di FastAPI, sehingga foto non-satwa menghasilkan `detections` kosong.*
+*Catatan: Jika tidak ada objek yang terdeteksi, `detections` mengembalikan array kosong `[]`. Objek di luar lima satwa dikirim sebagai `class_id` 5 (`non_class`) dan diabaikan oleh Laravel.*
 
 **Error Responses:**
 * `400 Bad Request`: File gambar korup atau tidak dapat dibaca (`{"detail": "Invalid image"}`).
@@ -156,8 +156,7 @@ FastAPI saat ini tidak mengirim deteksi kelas 5 (dibuang di `ai-service`), sehin
 }
 ```
 
-Respons ini dikembalikan jika `detections` dari FastAPI kosong, atau jika satu-satunya deteksi adalah `class_id` 5.
-Jika gambar berisi satwa dan objek unknown sekaligus, deteksi unknown dibuang dan hanya satwa yang dikembalikan.
+Respons ini dikembalikan jika `detections` dari FastAPI kosong, atau jika satu-satunya deteksi adalah `class_id` 5 (`non_class`). Jika gambar berisi satwa dan objek `non_class` sekaligus, deteksi `non_class` diabaikan dan hanya satwa yang dikembalikan.
 
 **Response Validasi Gagal (HTTP 422 Unprocessable Entity):**
 ```json
