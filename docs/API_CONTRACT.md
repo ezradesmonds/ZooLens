@@ -28,7 +28,7 @@ Dokumen kontrak resmi antarmuka data (API Contract) antara **Laravel Backend** d
 
 ## 2. Kelas Satwa Terpadu (Unified Class Mapping)
 
-Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â€“4) sebagai berikut:
+Model inferensi mengeluarkan `class_id` numerik 0â€“5. Kelas 0â€“4 adalah satwa dan ada di database backend, sedangkan kelas 5 adalah kelas "unknown" untuk objek yang tidak dikenali:
 
 | Class ID | Nama Label (English) | Nama Satwa (Indonesia) | Status di Baseline COCO |
 | :---: | :--- | :--- | :--- |
@@ -37,6 +37,9 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
 | `2` | `zebra` | Zebra | Pretrained (COCO ID: 22) |
 | `3` | `tiger` | Harimau | Custom Fine-tune |
 | `4` | `rhinoceros` | Badak | Custom Fine-tune |
+| `5` | `unknown` | Tidak dikenal (bukan satwa) | Custom (kelas penampung) |
+
+Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `animals`.
 
 ---
 
@@ -83,7 +86,7 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
 }
 ```
 
-*Catatan: Jika tidak ada satwa yang terdeteksi, `detections` mengembalikan array kosong `[]`.*
+*Catatan: Jika tidak ada satwa yang terdeteksi, `detections` mengembalikan array kosong `[]`. Model juga dapat mengembalikan deteksi dengan `class_id` 5 (unknown); deteksi tersebut diabaikan oleh Laravel.*
 
 **Error Responses:**
 * `400 Bad Request`: File gambar korup atau tidak dapat dibaca (`{"detail": "Invalid image"}`).
@@ -153,6 +156,8 @@ Model inferensi dan database backend menyepakati pemetaan `class_id` numerik (0â
 }
 ```
 
+Respons ini juga dikembalikan jika satu-satunya deteksi dari model adalah `class_id` 5 (unknown). Jika gambar berisi satwa dan objek unknown sekaligus, deteksi unknown dibuang dan hanya satwa yang dikembalikan.
+
 **Response Validasi Gagal (HTTP 422 Unprocessable Entity):**
 ```json
 {
@@ -179,7 +184,7 @@ Dikembalikan saat FastAPI tidak bisa dihubungi (mati, timeout, atau membalas err
 * **Method:** `POST`
 * **Path:** `/scan/demo`
 * **Content-Type:** `application/json`
-* **Deskripsi:** Mengembalikan hasil contoh yang sudah disiapkan untuk presentasi jika FastAPI/model tidak berjalan. Ini bukan hasil deteksi AI dan harus selalu diberi label "Demo" di UI. Lencana dan progres tetap tersimpan untuk pengguna yang login.
+* **Deskripsi:** Mengembalikan hasil contoh yang sudah disiapkan untuk presentasi jika FastAPI/model tidak berjalan. Ini bukan hasil deteksi AI dan harus selalu diberi label "Demo" di UI. Hasilnya tidak disimpan ke History maupun koleksi Safari.
 
 **Request Body:**
 * `sample`: salah satu dari `elephant`, `giraffe`, `zebra`, `tiger`, `rhinoceros`.
@@ -193,10 +198,10 @@ Dikembalikan saat FastAPI tidak bisa dihubungi (mati, timeout, atau membalas err
 }
 ```
 
+Karena tidak disimpan, `is_new_discovery` selalu `false`, `badge` selalu `null`, dan `progress` menunjukkan kondisi koleksi saat ini tanpa perubahan.
+
 **Error Responses:**
 * `404 Not Found`: `DEMO_MODE` tidak aktif.
 * `422 Unprocessable Entity`: nilai `sample` tidak dikenal.
 
 *Catatan: Unggah foto sembarang ke `/scan` tetap mengembalikan 503 saat AI tidak berjalan; mode demo hanya melalui `/scan/demo`.*
-
-Mode demo hanya menampilkan hasil contoh. Hasilnya tidak disimpan ke History maupun koleksi Safari, sehingga `is_new_discovery` selalu `false`, `badge` selalu `null`, dan `progress` menunjukkan kondisi koleksi saat ini tanpa perubahan.
