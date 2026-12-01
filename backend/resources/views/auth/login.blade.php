@@ -3,27 +3,32 @@
 @section('title', 'Login')
 
 @section('content')
-<div class="mx-auto grid max-w-5xl items-stretch overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-lg lg:grid-cols-2">
+<div class="mx-auto grid max-w-5xl items-stretch overflow-hidden rounded-2xl border border-stone-200 bg-white lg:grid-cols-2">
 
-    {{-- Panel ilustrasi (desktop) --}}
-    <aside class="relative hidden flex-col justify-between bg-gradient-to-br from-emerald-600 to-emerald-800 p-10 text-white lg:flex">
+    {{-- Panel editorial (desktop) --}}
+    <aside class="relative hidden flex-col justify-between bg-stone-900 p-10 text-stone-100 lg:flex">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-wider text-emerald-100">Selamat datang kembali</p>
-            <h2 class="mt-2 text-3xl font-extrabold leading-tight">Lanjutkan petualangan safari digitalmu</h2>
-            <p class="mt-3 text-emerald-50">Masuk untuk menyimpan riwayat deteksi dan melanjutkan koleksi lencana satwamu.</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-stone-400">Selamat datang kembali</p>
+            <h2 class="mt-4 font-extrabold tracking-tight text-4xl leading-[1.05] text-white">Lanjutkan petualangan safari digitalmu</h2>
+            <p class="mt-5 max-w-sm leading-relaxed text-stone-400">Masuk untuk menyimpan riwayat deteksi dan melanjutkan koleksi lencana satwamu.</p>
         </div>
-        <div class="mt-8 flex gap-3 text-5xl" aria-hidden="true">
-            <i class="fa-solid fa-paw opacity-100"></i><i class="fa-solid fa-paw opacity-90"></i><i class="fa-solid fa-paw opacity-80"></i><i class="fa-solid fa-paw opacity-70"></i><i class="fa-solid fa-paw opacity-60"></i>
+        <div class="mt-10 border-t border-stone-700 pt-6" aria-hidden="true">
+            <div class="flex gap-3">
+                @foreach (['elephant', 'giraffe', 'zebra', 'tiger', 'rhinoceros'] as $k)
+                    @include('partials.animal-icon', ['key' => $k, 'class' => 'h-12 w-12'])
+                @endforeach
+            </div>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-stone-500">Lima satwa menunggu koleksimu</p>
         </div>
     </aside>
 
     {{-- Form --}}
     <section class="p-6 sm:p-10">
-        <h1 class="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">Masuk ke ZooLens</h1>
-        <p class="mt-1 text-sm text-stone-500">Belum punya akun? <a href="{{ url('/register') }}" class="font-semibold text-emerald-700 hover:underline">Daftar sekarang</a></p>
+        <h1 class="font-extrabold tracking-tight text-3xl leading-none text-stone-900 sm:text-4xl">Masuk ke ZooLens</h1>
+        <p class="mt-3 text-sm text-stone-500">Belum punya akun? <a href="{{ url('/register') }}" class="font-semibold text-forest underline underline-offset-2 hover:text-forest-dark">Daftar sekarang</a></p>
 
         @if ($errors->any())
-            <div class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+            <div class="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                 <p class="font-semibold">Login gagal</p>
                 <ul class="mt-1 list-disc pl-5">
                     @foreach ($errors->all() as $error)
@@ -33,35 +38,35 @@
             </div>
         @endif
 
-        <form id="loginForm" method="POST" action="{{ url('/login') }}" class="mt-6 space-y-4" novalidate>
+        <form id="loginForm" method="POST" action="{{ url('/login') }}" class="mt-8 space-y-5" novalidate>
             @csrf
 
             <div>
-                <label for="email" class="block text-sm font-semibold text-stone-700">Email</label>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-widest text-stone-600">Email</label>
                 <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus autocomplete="email"
                        placeholder="nama@email.com"
-                       class="mt-1 w-full rounded-xl border px-4 py-3 text-sm outline-none transition focus:ring-4
-                              {{ $errors->has('email') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-stone-300 focus:border-emerald-500 focus:ring-emerald-100' }}">
+                       class="mt-2 w-full rounded-lg border bg-white px-4 py-3 text-sm outline-none transition focus:ring-2
+                              {{ $errors->has('email') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-stone-300 focus:border-forest focus:ring-forest/20' }}">
                 @error('email')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
 
             <div>
                 <div class="flex items-center justify-between">
-                    <label for="password" class="block text-sm font-semibold text-stone-700">Password</label>
+                    <label for="password" class="block text-xs font-semibold uppercase tracking-widest text-stone-600">Password</label>
                 </div>
-                <div class="relative mt-1">
+                <div class="relative mt-2">
                     <input id="password" name="password" type="password" required autocomplete="current-password"
                            placeholder="Masukkan password"
-                           class="w-full rounded-xl border px-4 py-3 pr-12 text-sm outline-none transition focus:ring-4
-                                  {{ $errors->has('password') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-stone-300 focus:border-emerald-500 focus:ring-emerald-100' }}">
+                           class="w-full rounded-lg border bg-white px-4 py-3 pr-12 text-sm outline-none transition focus:ring-2
+                                  {{ $errors->has('password') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-stone-300 focus:border-forest focus:ring-forest/20' }}">
                     <button type="button" data-toggle-password="password" aria-label="Tampilkan password"
-                            class="absolute inset-y-0 right-0 grid w-12 place-items-center text-stone-400 hover:text-stone-700"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                            class="absolute inset-y-0 right-0 grid w-12 place-items-center text-stone-400 hover:text-stone-800"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                 </div>
                 @error('password')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
 
             <button id="submitBtn" type="submit"
-                    class="w-full rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-60">
+                    class="w-full rounded-lg bg-forest px-4 py-3 text-sm font-semibold text-white transition hover:bg-forest-dark active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-60">
                 Masuk
             </button>
         </form>

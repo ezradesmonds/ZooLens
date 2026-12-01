@@ -2,35 +2,44 @@
 
 @section('title', 'Scanner')
 
+{{-- Override gaya yang di-set oleh JS (tab aktif & dropzone saat drag) agar selaras dengan palet baru, tanpa menyentuh blok JavaScript. --}}
+@push('styles')
+<style>
+    #tabCamera[aria-selected="true"], #tabUpload[aria-selected="true"] { background-color: #14532D; color: #ffffff; box-shadow: none; }
+    #dropzone.border-emerald-500 { border-color: #14532D; }
+    #dropzone.bg-emerald-50 { background-color: #f5f5f4; }
+</style>
+@endpush
+
 @section('content')
 {{-- ===== HERO ===== --}}
-<section class="mb-6 sm:mb-8">
-    <p class="text-sm font-semibold uppercase tracking-wider text-emerald-600">Smart Animal Scanner</p>
-    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">Kenali satwa dari satu foto</h1>
-    <p class="mt-2 max-w-2xl text-stone-600">Ambil foto lewat kamera atau unggah dari galeri. ZooLens akan mendeteksi satwa, menampilkan <em>bounding box</em>, tingkat keyakinan, dan fakta edukatifnya.</p>
+<section class="mb-8 border-b border-stone-200 pb-8 sm:mb-10">
+    <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Smart Animal Scanner</p>
+    <h1 class="mt-3 max-w-3xl font-extrabold tracking-tight text-4xl leading-[1.05] text-stone-900 sm:text-5xl">Kenali satwa dari satu foto</h1>
+    <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">Ketemu satwa yang bikin penasaran saat jalan-jalan di kebun binatang? Foto atau unggah gambarnya, lalu ZooLens akan mengenali satwa itu lengkap dengan fakta menarik dan status konservasinya, sambil kamu mengumpulkan lencana Safari.</p>
 </section>
 
 <div class="grid gap-6 lg:grid-cols-5">
     {{-- ================= KOLOM INPUT ================= --}}
     <section class="lg:col-span-2">
-        <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+        <div class="rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
             {{-- Tabs --}}
-            <div class="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1" role="tablist">
-                <button id="tabCamera" type="button" role="tab" class="rounded-lg px-3 py-2.5 text-sm font-semibold transition"><i class="fa-solid fa-camera mr-1" aria-hidden="true"></i> Ambil Foto</button>
-                <button id="tabUpload" type="button" role="tab" class="rounded-lg px-3 py-2.5 text-sm font-semibold transition"><i class="fa-solid fa-image mr-1" aria-hidden="true"></i> Unggah Galeri</button>
+            <div class="grid grid-cols-2 gap-1 rounded-lg bg-stone-100 p-1" role="tablist">
+                <button id="tabCamera" type="button" role="tab" class="rounded-md px-3 py-2.5 text-sm font-semibold transition"><i class="fa-solid fa-camera mr-1" aria-hidden="true"></i> Ambil Foto</button>
+                <button id="tabUpload" type="button" role="tab" class="rounded-md px-3 py-2.5 text-sm font-semibold transition"><i class="fa-solid fa-image mr-1" aria-hidden="true"></i> Unggah Galeri</button>
             </div>
 
             {{-- Panel Kamera --}}
             <div id="panelCamera" class="mt-4">
-                <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-900">
+                <div class="relative aspect-[4/3] overflow-hidden rounded-lg bg-stone-900">
                     <video id="video" class="hidden h-full w-full object-cover" playsinline muted autoplay></video>
 
                     {{-- Tekan untuk membuka kamera --}}
                     <button id="camPlaceholder" type="button" aria-label="Tekan untuk buka kamera"
-                            class="absolute inset-0 grid w-full place-items-center p-6 text-center text-stone-300 transition hover:bg-stone-800 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-emerald-400/60">
+                            class="absolute inset-0 grid w-full place-items-center p-6 text-center text-stone-300 transition hover:bg-stone-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70">
                         <span>
-                            <i class="fa-solid fa-camera text-5xl" aria-hidden="true"></i>
-                            <span class="mt-2 block text-sm font-semibold">Tekan untuk buka kamera</span>
+                            <i class="fa-solid fa-camera text-4xl" aria-hidden="true"></i>
+                            <span class="mt-3 block text-sm font-semibold">Tekan untuk buka kamera</span>
                         </span>
                     </button>
 
@@ -39,7 +48,7 @@
 
                     {{-- Tutup kamera (X, kanan atas) --}}
                     <button id="btnStopCam" type="button" aria-label="Tutup kamera"
-                            class="absolute right-3 top-3 hidden h-9 w-9 place-items-center rounded-full bg-black/50 text-white backdrop-blur transition hover:bg-black/70 active:scale-90">
+                            class="absolute right-3 top-3 hidden h-9 w-9 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80 active:scale-90">
                         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     </button>
 
@@ -54,18 +63,18 @@
             {{-- Panel Upload --}}
             <div id="panelUpload" class="mt-4 hidden">
                 <label id="dropzone" for="fileInput"
-                       class="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-stone-50 p-6 text-center transition hover:border-emerald-400 hover:bg-emerald-50/50">
-                    <i class="fa-solid fa-image text-5xl text-stone-400" aria-hidden="true"></i>
-                    <span class="mt-2 text-sm font-semibold text-stone-700">Klik untuk memilih gambar</span>
+                       class="flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-300 bg-paper p-6 text-center transition hover:border-stone-900 hover:bg-white">
+                    <i class="fa-solid fa-image text-4xl text-stone-400" aria-hidden="true"></i>
+                    <span class="mt-3 text-sm font-semibold text-stone-800">Klik untuk memilih gambar</span>
                     <span class="mt-1 text-xs text-stone-500">atau seret &amp; lepas di sini · JPG, PNG, WEBP · maks. 8 MB</span>
                 </label>
                 <input id="fileInput" type="file" accept="image/*" class="sr-only">
             </div>
 
             {{-- Simulasi (khusus pengembangan) --}}
-            <div class="mt-5 hidden rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3">
-                <label for="simMode" class="text-xs font-bold uppercase tracking-wide text-amber-700">Mode simulasi (data dummy)</label>
-                <select id="simMode" class="mt-1 w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm">
+            <div class="mt-5 hidden rounded-lg border border-dashed border-amber-700/40 bg-stone-50 p-3">
+                <label for="simMode" class="text-xs font-bold uppercase tracking-widest text-amber-700">Mode simulasi (data dummy)</label>
+                <select id="simMode" class="mt-1 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm">
                     <option value="random">Deteksi acak (berhasil)</option>
                     <option value="elephant">Paksa: Gajah</option>
                     <option value="giraffe">Paksa: Jerapah</option>
@@ -80,9 +89,9 @@
         </div>
 
         {{-- Tips --}}
-        <div class="mt-4 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-sm text-emerald-900">
-            <p class="font-bold"><i class="fa-solid fa-lightbulb mr-1" aria-hidden="true"></i> Tips foto yang baik</p>
-            <ul class="mt-1 list-disc space-y-0.5 pl-5 text-emerald-800">
+        <div class="mt-4 rounded-xl border border-stone-200 border-l-2 border-l-amber-700 bg-white p-4 text-sm text-stone-700">
+            <p class="text-xs font-semibold uppercase tracking-widest text-stone-500"><i class="fa-solid fa-lightbulb mr-1 text-amber-700" aria-hidden="true"></i> Tips foto yang baik</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-stone-600">
                 <li>Pastikan satwa terlihat jelas dan tidak terlalu tertutup.</li>
                 <li>Gunakan pencahayaan yang cukup, hindari gambar buram.</li>
                 <li>Satu gambar per pemindaian.</li>
@@ -93,31 +102,31 @@
     {{-- ================= KOLOM HASIL ================= --}}
     <section class="lg:col-span-3">
         {{-- Placeholder awal --}}
-        <div id="idleBox" class="grid min-h-[20rem] place-items-center rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
+        <div id="idleBox" class="grid min-h-[20rem] place-items-center rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center">
             <div>
-                <i class="fa-solid fa-paw text-6xl text-stone-300" aria-hidden="true"></i>
-                <h2 class="mt-3 text-lg font-bold text-stone-800">Belum ada foto</h2>
-                <p class="mt-1 max-w-sm text-sm text-stone-500">Hasil deteksi beserta Interactive Animal Factsheet akan muncul di sini setelah kamu mengambil atau mengunggah foto.</p>
+                <i class="fa-solid fa-paw text-5xl text-stone-300" aria-hidden="true"></i>
+                <h2 class="mt-4 font-extrabold tracking-tight text-2xl text-stone-900">Belum ada foto</h2>
+                <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-500">Hasil deteksi beserta Interactive Animal Factsheet akan muncul di sini setelah kamu mengambil atau mengunggah foto.</p>
             </div>
         </div>
 
         {{-- Error state --}}
-        <div id="errorBox" class="hidden rounded-2xl border border-red-200 bg-red-50 p-6 text-center" role="alert">
-            <i class="fa-solid fa-triangle-exclamation text-5xl text-red-500" aria-hidden="true"></i>
+        <div id="errorBox" class="hidden rounded-xl border border-red-200 bg-red-50 p-6 text-center" role="alert">
+            <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500" aria-hidden="true"></i>
             <h2 id="errorTitle" class="mt-2 text-lg font-bold text-red-800">Terjadi kendala</h2>
             <p id="errorMsg" class="mx-auto mt-1 max-w-md text-sm text-red-700"></p>
             <div class="mt-4 flex flex-wrap justify-center gap-2">
-                <button id="errRetry" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Coba lagi</button>
-                <button id="errUpload" type="button" class="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100">Gunakan Unggah Galeri</button>
+                <button id="errRetry" type="button" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-white hover:bg-forest-dark">Coba lagi</button>
+                <button id="errUpload" type="button" class="rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-white hover:bg-forest-dark">Gunakan Unggah Galeri</button>
             </div>
         </div>
 
         {{-- Result --}}
         <div id="resultSection" class="hidden">
-            <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
                 <div class="relative bg-stone-900">
                     <canvas id="resultCanvas" class="block h-auto w-full"></canvas>
-                    <div id="loadingOverlay" class="absolute inset-0 hidden place-items-center bg-stone-900/60 backdrop-blur-[2px]">
+                    <div id="loadingOverlay" class="absolute inset-0 hidden place-items-center bg-stone-900/70">
                         <div class="text-center text-white">
                             <svg class="mx-auto h-10 w-10 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"/><path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
                             <p class="mt-3 text-sm font-semibold">Menganalisis gambar…</p>
@@ -125,23 +134,23 @@
                     </div>
                 </div>
 
-                <div class="space-y-3 p-4 sm:p-5">
+                <div class="space-y-3 border-t border-stone-200 p-4 sm:p-5">
                     <div id="detList" class="flex flex-wrap gap-2"></div>
 
                     {{-- Empty (tidak terdeteksi) --}}
-                    <div id="emptyBox" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-4">
-                        <p class="font-bold text-amber-900"><i class="fa-solid fa-magnifying-glass mr-1" aria-hidden="true"></i> Satwa belum terdeteksi</p>
-                        <p id="emptyMsg" class="mt-1 text-sm text-amber-800">Tidak ada satwa dengan tingkat keyakinan yang cukup. Coba foto lebih dekat, pastikan satwa terlihat jelas, atau gunakan pencahayaan yang lebih baik.</p>
+                    <div id="emptyBox" class="hidden rounded-lg border border-stone-200 border-l-2 border-l-amber-700 bg-stone-50 p-4">
+                        <p class="font-bold text-stone-900"><i class="fa-solid fa-magnifying-glass mr-1 text-amber-700" aria-hidden="true"></i> Satwa belum terdeteksi</p>
+                        <p id="emptyMsg" class="mt-1 text-sm leading-relaxed text-stone-600">Tidak ada satwa dengan tingkat keyakinan yang cukup. Coba foto lebih dekat, pastikan satwa terlihat jelas, atau gunakan pencahayaan yang lebih baik.</p>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
-                        <button id="btnOpenFact" type="button" class="hidden rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><i class="fa-solid fa-book-open mr-1" aria-hidden="true"></i> Lihat Factsheet</button>
-                        <button id="btnReset" type="button" class="rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-100"><i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Ulangi Foto</button>
+                        <button id="btnOpenFact" type="button" class="hidden rounded-lg bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark"><i class="fa-solid fa-book-open mr-1" aria-hidden="true"></i> Lihat Factsheet</button>
+                        <button id="btnReset" type="button" class="rounded-lg bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark"><i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Ulangi Foto</button>
                     </div>
                 </div>
             </div>
 
-            <a href="{{ url('/history') }}" class="mt-4 flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-bold text-stone-700 shadow-sm transition hover:bg-stone-100">
+            <a href="{{ url('/history') }}" class="mt-4 flex items-center justify-center gap-2 rounded-lg bg-forest px-4 py-3 text-sm font-semibold text-white transition hover:bg-forest-dark">
                 <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Buka Riwayat Deteksi
             </a>
         </div>

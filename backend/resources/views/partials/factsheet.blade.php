@@ -4,56 +4,56 @@
 
 {{-- Modal Factsheet (dipakai di Scanner & History). Panggil: ZooFactsheet.open({class, confidence, image}) --}}
 <div id="factModal" data-animals="{{ $dbAnimals->toJson() }}" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="factTitle">
-    <div id="factBackdrop" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
-    <div class="absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:inset-0 sm:m-auto sm:h-fit sm:max-w-lg sm:rounded-3xl">
-        <div class="relative bg-gradient-to-br from-emerald-600 to-emerald-800 px-6 pb-6 pt-7 text-white">
-            <button id="factClose" type="button" aria-label="Tutup" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/15 text-xl hover:bg-white/25">×</button>
-            <div class="flex items-center gap-4">
-                <div id="factEmoji" class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white/15 text-4xl"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+    <div id="factBackdrop" class="absolute inset-0 bg-stone-900/70"></div>
+    <div class="absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-2xl border border-stone-200 bg-white sm:inset-0 sm:m-auto sm:h-fit sm:max-w-lg sm:rounded-2xl">
+        <div class="relative bg-stone-900 px-6 pb-6 pt-7 text-white">
+            <button id="factClose" type="button" aria-label="Tutup" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-stone-600 text-xl text-stone-200 hover:bg-white hover:text-stone-900">×</button>
+            <p class="text-xs font-semibold uppercase tracking-widest text-stone-400">Interactive Animal Factsheet</p>
+            <div class="mt-4 flex items-center gap-4">
+                <div id="factEmoji" class="grid h-16 w-16 shrink-0 place-items-center rounded-lg border border-stone-700 text-3xl text-stone-200"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-100">Interactive Animal Factsheet</p>
-                    <h2 id="factTitle" class="truncate text-2xl font-extrabold">Gajah</h2>
-                    <p id="factSci" class="truncate text-sm italic text-emerald-100">Elephas maximus</p>
+                    <h2 id="factTitle" class="truncate font-extrabold tracking-tight text-3xl leading-none text-white">Gajah</h2>
+                    <p id="factSci" class="mt-1 truncate text-sm italic text-stone-400">Elephas maximus</p>
                 </div>
             </div>
-            <div class="mt-4">
-                <div class="flex items-center justify-between text-xs font-semibold text-emerald-100">
-                    <span>Tingkat keyakinan model</span><span id="factConfText">0%</span>
+            <div class="mt-5 border-t border-stone-700 pt-4">
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-stone-400">
+                    <span>Tingkat keyakinan model</span><span id="factConfText" class="text-white">0%</span>
                 </div>
-                <div class="mt-1 h-2 overflow-hidden rounded-full bg-white/20"><div id="factConfBar" class="h-full rounded-full bg-amber-300 transition-all duration-700" style="width:0%"></div></div>
+                <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-700"><div id="factConfBar" class="h-full rounded-full bg-white transition-all duration-700" style="width:0%"></div></div>
             </div>
         </div>
 
-        <div id="factPhotoWrap" class="hidden bg-stone-900">
+        <div id="factPhotoWrap" class="hidden border-b border-stone-200 bg-stone-100">
             <img id="factPhoto" alt="Foto hasil pindai" class="mx-auto block max-h-64 w-full object-contain">
         </div>
 
-        <div class="space-y-4 p-6">
-            <div class="flex items-center justify-between gap-3 rounded-xl border border-stone-200 p-3">
+        <div class="p-6">
+            <div class="flex items-center justify-between gap-3 border-b border-stone-200 pb-4">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wide text-stone-500">Status Konservasi IUCN</p>
-                    <p id="factIucnLabel" class="font-bold text-stone-800">Endangered</p>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Status Konservasi IUCN</p>
+                    <p id="factIucnLabel" class="mt-1 text-lg font-bold text-stone-900">Endangered</p>
                 </div>
                 <span id="factIucnBadge" class="rounded-full px-3 py-1.5 text-sm font-extrabold">EN</span>
             </div>
 
-            <dl class="space-y-3 text-sm">
-                <div class="rounded-xl bg-stone-50 p-3">
-                    <dt class="font-bold text-stone-700"><i class="fa-solid fa-earth-asia mr-1" aria-hidden="true"></i> Habitat</dt>
-                    <dd id="factHabitat" class="mt-0.5 text-stone-600"></dd>
+            <dl class="divide-y divide-stone-200 text-sm">
+                <div class="py-4">
+                    <dt class="text-xs font-semibold uppercase tracking-widest text-stone-500"><i class="fa-solid fa-earth-asia mr-1.5" aria-hidden="true"></i> Habitat</dt>
+                    <dd id="factHabitat" class="mt-1.5 leading-relaxed text-stone-700"></dd>
                 </div>
-                <div class="rounded-xl bg-stone-50 p-3">
-                    <dt class="font-bold text-stone-700"><i class="fa-solid fa-leaf mr-1" aria-hidden="true"></i> Pola Makan</dt>
-                    <dd id="factDiet" class="mt-0.5 text-stone-600"></dd>
+                <div class="py-4">
+                    <dt class="text-xs font-semibold uppercase tracking-widest text-stone-500"><i class="fa-solid fa-leaf mr-1.5" aria-hidden="true"></i> Pola Makan</dt>
+                    <dd id="factDiet" class="mt-1.5 leading-relaxed text-stone-700"></dd>
                 </div>
             </dl>
 
-            <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-                <i class="fa-solid fa-medal mr-1" aria-hidden="true"></i> <span class="font-semibold">Lencana <span id="factBadgeName">Gajah</span> terbuka!</span>
-                <a href="{{ url('/safari') }}" class="ml-1 font-bold underline">Lihat koleksi Safari <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <div class="border-l-2 border-amber-700 bg-stone-50 px-4 py-3 text-sm text-stone-800">
+                <i class="fa-solid fa-medal mr-1 text-amber-700" aria-hidden="true"></i> <span class="font-semibold">Lencana <span id="factBadgeName">Gajah</span> terbuka.</span>
+                <a href="{{ url('/safari') }}" class="ml-1 font-bold text-forest underline underline-offset-2">Lihat koleksi Safari <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
 
-            <button id="factDone" type="button" class="w-full rounded-xl bg-stone-900 px-4 py-3 text-sm font-bold text-white hover:bg-stone-700">Tutup</button>
+            <button id="factDone" type="button" class="mt-5 w-full rounded-lg bg-forest px-4 py-3 text-sm font-semibold text-white hover:bg-forest-dark">Tutup</button>
         </div>
     </div>
 </div>

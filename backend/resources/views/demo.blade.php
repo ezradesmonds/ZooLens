@@ -4,29 +4,29 @@
 
 @section('content')
 {{-- ===== HERO ===== --}}
-<section class="mb-6 sm:mb-8">
-    <p class="text-sm font-semibold uppercase tracking-wider text-amber-600">Mode Demo</p>
-    <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">Coba ZooLens tanpa AI</h1>
-    <p class="mt-2 max-w-2xl text-stone-600">Pilih satu satwa di bawah untuk melihat hasil deteksi dan factsheet-nya. Hasilnya adalah contoh yang sudah disiapkan, bukan deteksi AI, dan tidak disimpan ke History maupun koleksi Safari.</p>
+<section class="mb-8 border-b border-stone-200 pb-8 sm:mb-10">
+    <p class="text-xs font-semibold uppercase tracking-widest text-amber-700">Mode Demo</p>
+    <h1 class="mt-3 max-w-3xl font-extrabold tracking-tight text-4xl leading-[1.05] text-stone-900 sm:text-5xl">Coba ZooLens tanpa AI</h1>
+    <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">Pilih satu satwa di bawah untuk melihat hasil deteksi dan factsheet-nya. Hasilnya adalah contoh yang sudah disiapkan, bukan deteksi AI, dan tidak disimpan ke History maupun koleksi Safari.</p>
 </section>
 
 {{-- ===== BANNER DEMO ===== --}}
-<div class="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="status">
-    <p class="font-bold"><i class="fa-solid fa-flask mr-1" aria-hidden="true"></i> DEMO</p>
-    <p class="mt-1 text-amber-800">Halaman ini memakai hasil contoh, bukan deteksi AI. Unggah foto sembarang tetap membutuhkan layanan AI yang aktif.</p>
+<div class="mb-6 rounded-xl border border-stone-200 border-l-2 border-l-amber-700 bg-white p-4 text-sm text-stone-700" role="status">
+    <p class="text-xs font-bold uppercase tracking-widest text-amber-700"><i class="fa-solid fa-flask mr-1" aria-hidden="true"></i> DEMO</p>
+    <p class="mt-1 leading-relaxed text-stone-600">Halaman ini memakai hasil contoh, bukan deteksi AI. Unggah foto sembarang tetap membutuhkan layanan AI yang aktif.</p>
 </div>
 
 <div class="grid gap-6 lg:grid-cols-5">
     {{-- ================= KOLOM PILIHAN SATWA ================= --}}
     <section class="lg:col-span-2">
-        <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
-            <p class="text-sm font-bold text-stone-800">Pilih satwa contoh</p>
+        <div class="rounded-xl border border-stone-200 bg-white p-4 sm:p-5">
+            <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Pilih satwa contoh</p>
             <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
                 @foreach ($samples as $sample)
                     <button type="button" data-sample="{{ $sample['key'] }}"
-                            class="flex flex-col items-center gap-2 rounded-2xl border border-stone-200 bg-white p-4 text-center shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400/60 active:scale-95">
+                            class="flex flex-col items-center gap-2 rounded-xl border border-stone-200 bg-paper p-4 text-center transition hover:border-stone-900 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2 active:scale-95 disabled:cursor-wait disabled:opacity-60">
                         <i data-icon class="fa-solid fa-paw text-3xl text-stone-400" aria-hidden="true"></i>
-                        <span class="text-sm font-bold text-stone-800">{{ $sample['name'] }}</span>
+                        <span class="text-sm font-bold text-stone-900">{{ $sample['name'] }}</span>
                         <span class="text-xs text-stone-500">Hasil contoh</span>
                     </button>
                 @endforeach
@@ -37,34 +37,34 @@
     {{-- ================= KOLOM HASIL ================= --}}
     <section class="lg:col-span-3">
         {{-- Placeholder awal --}}
-        <div id="idleBox" class="grid min-h-[20rem] place-items-center rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
+        <div id="idleBox" class="grid min-h-[20rem] place-items-center rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center">
             <div>
-                <i class="fa-solid fa-paw text-6xl text-stone-300" aria-hidden="true"></i>
-                <h2 class="mt-3 text-lg font-bold text-stone-800">Belum ada satwa dipilih</h2>
-                <p class="mt-1 max-w-sm text-sm text-stone-500">Klik salah satu kartu satwa untuk menampilkan hasil contoh beserta Interactive Animal Factsheet.</p>
+                <i class="fa-solid fa-paw text-5xl text-stone-300" aria-hidden="true"></i>
+                <h2 class="mt-4 font-extrabold tracking-tight text-2xl text-stone-900">Belum ada satwa dipilih</h2>
+                <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-500">Klik salah satu kartu satwa untuk menampilkan hasil contoh beserta Interactive Animal Factsheet.</p>
             </div>
         </div>
 
         {{-- Error state --}}
-        <div id="errorBox" class="hidden rounded-2xl border border-red-200 bg-red-50 p-6 text-center" role="alert">
-            <i class="fa-solid fa-triangle-exclamation text-5xl text-red-500" aria-hidden="true"></i>
+        <div id="errorBox" class="hidden rounded-xl border border-red-200 bg-red-50 p-6 text-center" role="alert">
+            <i class="fa-solid fa-triangle-exclamation text-4xl text-red-500" aria-hidden="true"></i>
             <h2 class="mt-2 text-lg font-bold text-red-800">Gagal memuat demo</h2>
             <p id="errorMsg" class="mx-auto mt-1 max-w-md text-sm text-red-700"></p>
         </div>
 
         {{-- Result --}}
         <div id="resultSection" class="hidden">
-            <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
                 <div class="relative bg-stone-900">
                     <canvas id="resultCanvas" class="block h-auto w-full"></canvas>
                 </div>
 
-                <div class="space-y-3 p-4 sm:p-5">
+                <div class="space-y-3 border-t border-stone-200 p-4 sm:p-5">
                     <div id="detList" class="flex flex-wrap gap-2"></div>
 
                     <div class="flex flex-wrap gap-2">
-                        <button id="btnOpenFact" type="button" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><i class="fa-solid fa-book-open mr-1" aria-hidden="true"></i> Lihat Factsheet</button>
-                        <button id="btnReset" type="button" class="rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-100"><i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Pilih Lagi</button>
+                        <button id="btnOpenFact" type="button" class="rounded-lg bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark"><i class="fa-solid fa-book-open mr-1" aria-hidden="true"></i> Lihat Factsheet</button>
+                        <button id="btnReset" type="button" class="rounded-lg bg-forest px-4 py-2.5 text-sm font-semibold text-white hover:bg-forest-dark"><i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Pilih Lagi</button>
                     </div>
                 </div>
             </div>
