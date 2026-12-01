@@ -16,7 +16,7 @@
 <section class="mb-8 border-b border-stone-200 pb-8 sm:mb-10">
     <p class="text-xs font-semibold uppercase tracking-widest text-stone-500">Smart Animal Scanner</p>
     <h1 class="mt-3 max-w-3xl font-extrabold tracking-tight text-4xl leading-[1.05] text-stone-900 sm:text-5xl">Kenali satwa dari satu foto</h1>
-    <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">Ketemu satwa yang bikin penasaran saat jalan-jalan di kebun binatang? Foto atau unggah gambarnya, lalu ZooLens akan mengenali satwa itu lengkap dengan fakta menarik dan status konservasinya, sambil kamu mengumpulkan lencana Safari.</p>
+    <p class="mt-4 max-w-2xl leading-relaxed text-stone-600">Jadikan kunjunganmu ke kebun binatang lebih seru. Cukup foto satwa yang kamu temui untuk melihat profil lengkap, status konservasi, dan menambah koleksi lencana Safarimu.</p>
 </section>
 
 <div class="grid gap-6 lg:grid-cols-5">
