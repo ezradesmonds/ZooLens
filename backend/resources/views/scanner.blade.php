@@ -148,6 +148,29 @@
     </section>
 </div>
 
+{{-- ================= POPUP: BUKAN SATWA ZOOLENS ================= --}}
+<div id="unknownModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="unknownTitle">
+    <div id="unknownBackdrop" class="absolute inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div class="relative bg-stone-900">
+            <img id="unknownImg" alt="Foto yang dipindai" class="block max-h-64 w-full object-contain">
+        </div>
+        <div class="p-5 text-center">
+            <div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-amber-100 text-amber-600">
+                <i class="fa-solid fa-circle-question text-2xl" aria-hidden="true"></i>
+            </div>
+            <h2 id="unknownTitle" class="mt-3 text-xl font-extrabold text-stone-900">Bukan satwa ZooLens</h2>
+            <p class="mt-1 text-sm text-stone-600">Satwa pada foto ini tidak termasuk kelas satwa yang dikenali ZooLens (<span class="font-semibold">Unknown class</span>), jadi tidak ada hasil deteksi.</p>
+            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-stone-500">Satwa yang dikenali</p>
+            <p id="unknownList" class="mt-1 text-sm font-semibold text-emerald-700"></p>
+            <div class="mt-5 flex flex-wrap justify-center gap-2">
+                <button id="unknownRetry" type="button" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"><i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Ulangi Foto</button>
+                <button id="unknownClose" type="button" class="rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-stone-100">Tutup</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 {{-- ================= MODAL FACTSHEET ================= --}}
 @include('partials.factsheet')
 @endsection
@@ -184,6 +207,9 @@
         resultSection: $('resultSection'), canvas: $('resultCanvas'), loading: $('loadingOverlay'),
         detList: $('detList'), emptyBox: $('emptyBox'), emptyMsg: $('emptyMsg'),
         btnOpenFact: $('btnOpenFact'), btnReset: $('btnReset'),
+        unknownModal: $('unknownModal'), unknownBackdrop: $('unknownBackdrop'),
+        unknownImg: $('unknownImg'), unknownList: $('unknownList'),
+        unknownRetry: $('unknownRetry'), unknownClose: $('unknownClose'),
     };
 
     let stream = null;
@@ -350,6 +376,56 @@
         });
     }
 
+    /* Label di tengah foto untuk gambar yang bukan satwa ZooLens (class 5 / unknown). */
+    function drawUnknownLabel() {
+        const ctx = el.canvas.getContext('2d');
+        const W = el.canvas.width, H = el.canvas.height;
+        const fs = Math.max(18, Math.round(W / 22));
+        const sub = Math.max(12, Math.round(fs * 0.55));
+        const title = 'Satwa tidak dikenal';
+
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 ' + fs + 'px Inter, system-ui, sans-serif';
+        const boxW = Math.min(W * 0.9, ctx.measureText(title).width + fs * 1.6);
+        const boxH = fs * 2.6;
+        const x = (W - boxW) / 2, y = (H - boxH) / 2;
+
+        ctx.fillStyle = 'rgba(28, 25, 23, 0.75)';
+        ctx.fillRect(x, y, boxW, boxH);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(title, W / 2, y + boxH * 0.38);
+        ctx.font = '600 ' + sub + 'px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('Unknown class', W / 2, y + boxH * 0.76);
+        ctx.restore();
+    }
+
+    /* Popup "bukan satwa ZooLens" */
+    function openUnknownModal() {
+        el.unknownModal.classList.remove('hidden');
+        el.unknownModal.classList.add('flex');
+    }
+    function closeUnknownModal() {
+        el.unknownModal.classList.add('hidden');
+        el.unknownModal.classList.remove('flex');
+    }
+
+    function showUnknown() {
+        drawBase();
+        drawUnknownLabel();
+        resultImage = null;
+
+        const names = Object.values(FACTS).map((f) => f.name).join(', ');
+        el.emptyMsg.textContent = 'Satwa pada foto ini belum bisa dikenali. ZooLens baru mengenali: ' + names + '.';
+        show(el.emptyBox);
+
+        el.unknownImg.src = el.canvas.toDataURL('image/jpeg', 0.85);
+        el.unknownList.textContent = names;
+        openUnknownModal();
+    }
+
     function setLoading(on) {
         el.loading.classList.toggle('hidden', on === false);
         el.loading.classList.toggle('grid', on === true);
@@ -357,6 +433,7 @@
 
     async function runDetection() {
         detecting = true;
+        closeUnknownModal();
         clearError(); hide(el.idleBox); show(el.resultSection);
         hide(el.emptyBox); hide(el.btnOpenFact); el.detList.innerHTML = '';
         sizeCanvas(); drawBase(); setLoading(true);
@@ -394,9 +471,7 @@
             openFactsheet();
         } catch (err) {
             if (err && err.code === 'no_animal_detected') {
-                const names = Object.values(FACTS).map((f) => f.name).join(', ');
-                showError('Satwa tidak ada di daftar ZooLens',
-                    'Satwa pada foto ini belum bisa dikenali. ZooLens baru mengenali: ' + names + '.');
+                showUnknown();
             } else {
                 showError('Gagal memproses gambar', (err && err.message) || 'Terjadi kesalahan saat mendeteksi satwa.', runDetection);
             }
@@ -513,6 +588,7 @@
      * ===================================================================== */
     function resetAll() {
         window.ZooFactsheet.close();
+        closeUnknownModal();
         currentImg = null; currentBlob = null; topDetection = null; resultImage = null;
         if (currentUrl) { URL.revokeObjectURL(currentUrl); currentUrl = null; }
         el.fileInput.value = '';
@@ -530,6 +606,11 @@
     el.btnCapture.addEventListener('click', capture);
     el.btnReset.addEventListener('click', resetAll);
     el.btnOpenFact.addEventListener('click', openFactsheet);
+
+    el.unknownClose.addEventListener('click', closeUnknownModal);
+    el.unknownBackdrop.addEventListener('click', closeUnknownModal);
+    el.unknownRetry.addEventListener('click', resetAll);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeUnknownModal(); });
 
     el.fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
     ['dragenter', 'dragover'].forEach((ev) => el.dropzone.addEventListener(ev, (e) => {
