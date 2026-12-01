@@ -25,6 +25,7 @@ ZOOLENS_CLASSES = {
     "zebra": 2,
     "tiger": 3,
     "rhinoceros": 4,
+    "non_class": 5,
     "gajah": 0,
     "jerapah": 1,
     "harimau": 3,
@@ -37,6 +38,7 @@ CANONICAL_NAMES = {
     2: "zebra",
     3: "tiger",
     4: "rhinoceros",
+    5: "non_class",
 }
 
 _model = None
@@ -107,7 +109,7 @@ async def predict(file: UploadFile = File(...)):
         raw_cls = int(box.cls[0])
         class_name = result.names[raw_cls].lower()
 
-        # Map to ZooLens class_id (0..4)
+        # Map to ZooLens class_id (0..5, where 5 is non_class)
         if len(result.names) == 5 and raw_cls in range(5):
             class_id = raw_cls
         elif class_name in ZOOLENS_CLASSES:
