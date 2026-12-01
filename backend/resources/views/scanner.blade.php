@@ -57,6 +57,12 @@
                             class="group absolute bottom-4 left-1/2 hidden h-[76px] w-[76px] -translate-x-1/2 place-items-center rounded-full border-4 border-white transition duration-100 active:scale-90">
                         <span class="h-[50px] w-[50px] rounded-full bg-white transition-all duration-100 group-active:h-[42px] group-active:w-[42px] group-active:bg-stone-200"></span>
                     </button>
+
+                    {{-- Balik kamera depan/belakang (di kanan tombol jepret) --}}
+                    <button id="btnFlip" type="button" aria-label="Balik kamera" title="Balik kamera"
+                            class="absolute bottom-8 left-1/2 ml-[56px] hidden h-11 w-11 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80 active:scale-90">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+                    </button>
                 </div>
             </div>
 
@@ -186,7 +192,7 @@
         tabCamera: $('tabCamera'), tabUpload: $('tabUpload'),
         panelCamera: $('panelCamera'), panelUpload: $('panelUpload'),
         video: $('video'), camPlaceholder: $('camPlaceholder'),
-        camFlash: $('camFlash'), btnCapture: $('btnCapture'), btnStopCam: $('btnStopCam'),
+        camFlash: $('camFlash'), btnCapture: $('btnCapture'), btnStopCam: $('btnStopCam'), btnFlip: $('btnFlip'),
         dropzone: $('dropzone'), fileInput: $('fileInput'), simMode: $('simMode'),
         idleBox: $('idleBox'), errorBox: $('errorBox'), errorTitle: $('errorTitle'), errorMsg: $('errorMsg'),
         errRetry: $('errRetry'), errUpload: $('errUpload'),
@@ -196,6 +202,8 @@
     };
 
     let stream = null;
+    let facing = 'environment';          // 'environment' = belakang, 'user' = depan
+    let flipping = false;
     let currentImg = null;
     let currentBlob = null;
     let currentUrl = null;
@@ -245,13 +253,14 @@
         }
         try {
             stream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
                 audio: false,
             });
             el.video.srcObject = stream;
             await el.video.play();
             show(el.video); hide(el.camPlaceholder);
             show(el.btnCapture); show(el.btnStopCam);
+            updateFlipButton();
         } catch (err) {
             stopCamera();
             const name = err && err.name;
@@ -273,7 +282,27 @@
         stream = null;
         el.video.srcObject = null;
         hide(el.video); show(el.camPlaceholder);
-        hide(el.btnCapture); hide(el.btnStopCam);
+        hide(el.btnCapture); hide(el.btnStopCam); hide(el.btnFlip);
+    }
+
+    /* Tombol flip hanya muncul bila perangkat punya lebih dari satu kamera. */
+    async function updateFlipButton() {
+        try {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            const cams = devices.filter((d) => d.kind === 'videoinput');
+            if (stream && cams.length > 1) show(el.btnFlip); else hide(el.btnFlip);
+            // if (stream) show(el.btnFlip); else hide(el.btnFlip);
+        } catch (_) {
+            if (stream) show(el.btnFlip);
+        }
+    }
+
+    async function flipCamera() {
+        if (!stream || detecting || flipping) return;
+        flipping = true;
+        facing = facing === 'environment' ? 'user' : 'environment';
+        stopCamera();
+        try { await startCamera(); } finally { flipping = false; }
     }
 
     function capture() {
@@ -402,13 +431,7 @@
             show(el.btnOpenFact);
             openFactsheet();
         } catch (err) {
-            if (err && err.code === 'no_animal_detected') {
-                const names = Object.values(FACTS).map((f) => f.name).join(', ');
-                showError('Satwa tidak ada di daftar ZooLens',
-                    'Satwa pada foto ini belum bisa dikenali. ZooLens baru mengenali: ' + names + '.');
-            } else {
-                showError('Gagal memproses gambar', (err && err.message) || 'Terjadi kesalahan saat mendeteksi satwa.', runDetection);
-            }
+            showError('Gagal memproses gambar', (err && err.message) || 'Terjadi kesalahan saat mendeteksi satwa.', runDetection);
         } finally {
             detecting = false;
             setLoading(false);
@@ -457,15 +480,11 @@
         });
         if (!res.ok) {
             let msg = 'Server mengembalikan status ' + res.status + '. Coba lagi beberapa saat.';
-            let code = null;
             try {
                 const errJson = await res.json();
                 if (errJson.message) msg = errJson.message;
-                if (errJson.code) code = errJson.code;
             } catch (_) {}
-            const err = new Error(msg);
-            err.code = code;
-            throw err;
+            throw new Error(msg);
         }
         const data = await res.json();
 
@@ -536,6 +555,7 @@
     el.tabUpload.addEventListener('click', () => setTab('upload'));
     el.camPlaceholder.addEventListener('click', startCamera);
     el.btnStopCam.addEventListener('click', stopCamera);
+    el.btnFlip.addEventListener('click', flipCamera);
     el.btnCapture.addEventListener('click', capture);
     el.btnReset.addEventListener('click', resetAll);
     el.btnOpenFact.addEventListener('click', openFactsheet);
