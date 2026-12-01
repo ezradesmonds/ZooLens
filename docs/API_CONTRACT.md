@@ -37,9 +37,9 @@ Model inferensi mengeluarkan `class_id` numerik 0–5. Kelas 0–4 adalah satwa 
 | `2` | `zebra` | Zebra | Pretrained (COCO ID: 22) |
 | `3` | `tiger` | Harimau | Custom Fine-tune |
 | `4` | `rhinoceros` | Badak | Custom Fine-tune |
-| `5` | `unknown` | Tidak dikenal (bukan satwa) | Custom (kelas penampung) |
+| `5` | `non_class` | Tidak dikenal (bukan satwa) | Custom (kelas penampung) |
 
-Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `animals`.
+FastAPI saat ini tidak mengirim deteksi kelas 5 (dibuang di `ai-service`), sehingga foto non-satwa menghasilkan `detections` kosong. Jika suatu saat kelas 5 dikirim, backend mengabaikannya bersama `class_id` lain yang tidak ada di tabel `animals`.
 
 ---
 
@@ -86,7 +86,7 @@ Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `an
 }
 ```
 
-*Catatan: Jika tidak ada satwa yang terdeteksi, `detections` mengembalikan array kosong `[]`. Model juga dapat mengembalikan deteksi dengan `class_id` 5 (unknown); deteksi tersebut diabaikan oleh Laravel.*
+*Catatan: Jika tidak ada satwa yang terdeteksi, `detections` mengembalikan array kosong `[]`. Deteksi kelas `non_class` (`class_id` 5) dibuang di FastAPI, sehingga foto non-satwa menghasilkan `detections` kosong.*
 
 **Error Responses:**
 * `400 Bad Request`: File gambar korup atau tidak dapat dibaca (`{"detail": "Invalid image"}`).
@@ -156,7 +156,8 @@ Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `an
 }
 ```
 
-Respons ini juga dikembalikan jika satu-satunya deteksi dari model adalah `class_id` 5 (unknown). Jika gambar berisi satwa dan objek unknown sekaligus, deteksi unknown dibuang dan hanya satwa yang dikembalikan.
+Respons ini dikembalikan jika `detections` dari FastAPI kosong, atau jika satu-satunya deteksi adalah `class_id` 5.
+Jika gambar berisi satwa dan objek unknown sekaligus, deteksi unknown dibuang dan hanya satwa yang dikembalikan.
 
 **Response Validasi Gagal (HTTP 422 Unprocessable Entity):**
 ```json
