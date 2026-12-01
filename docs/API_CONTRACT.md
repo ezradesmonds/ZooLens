@@ -68,7 +68,7 @@ Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `an
 * **Content-Type:** `multipart/form-data`
 
 **Request Body:**
-* `file`: Binary file gambar (MIME: `image/jpeg`, `image/png`, `image/webp`). Maksimal 10 MB.
+* `file`: Binary file gambar (MIME: `image/jpeg`, `image/png`, `image/webp`). Maksimal 8 MB.
 
 **Response Sukses (HTTP 200 OK):**
 ```json
@@ -90,7 +90,7 @@ Backend mengabaikan `class_id` 5 dan `class_id` lain yang tidak ada di tabel `an
 
 **Error Responses:**
 * `400 Bad Request`: File gambar korup atau tidak dapat dibaca (`{"detail": "Invalid image"}`).
-* `413 Payload Too Large`: Ukuran file melebihi batas 10 MB (`{"detail": "Image exceeds 10 MB"}`).
+* `413 Payload Too Large`: Ukuran file melebihi batas 8 MB (`{"detail": "Image exceeds 8 MB"}`).
 * `415 Unsupported Media Type`: Format bukan JPEG, PNG, atau WEBP (`{"detail": "JPEG, PNG, or WEBP required"}`).
 * `503 Service Unavailable`: File weights model belum dipasang (`{"detail": "Model not installed. Set MODEL_PATH to YOLO weights."}`).
 
