@@ -64,7 +64,7 @@
                         <h2 class="truncate font-extrabold tracking-tight text-xl leading-tight text-stone-900">{{ $h['name'] }}</h2>
                     </div>
                     <p class="mt-1 text-xs font-medium text-stone-500">
-                        <i class="fa-solid fa-calendar-days mr-1" aria-hidden="true"></i> {{ $when->translatedFormat('d F Y') }} · {{ $when->format('H:i') }} WIB
+                        <i class="fa-solid fa-calendar-days mr-1" aria-hidden="true"></i> {{ $when->copy()->timezone('Asia/Jakarta')->translatedFormat('d F Y') }} · {{ $when->copy()->timezone('Asia/Jakarta')->format('H:i') }} WIB
                         <span class="text-stone-400">({{ $when->diffForHumans() }})</span>
                     </p>
                     <p class="mt-3 border-l-2 border-stone-300 pl-3 text-sm leading-snug text-stone-600">
