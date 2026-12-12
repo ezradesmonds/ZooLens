@@ -561,16 +561,22 @@
         });
         if (!res.ok) {
             let msg = 'Server mengembalikan status ' + res.status + '. Coba lagi beberapa saat.';
+            let code = null;
             try {
                 const errJson = await res.json();
                 if (errJson.message) msg = errJson.message;
+                if (errJson.code) code = errJson.code;
             } catch (_) {}
-            throw new Error(msg);
+            const err = new Error(msg);
+            err.code = code;
+            throw err;
         }
         const data = await res.json();
 
         if (data.status === 'error') {
-            throw new Error(data.message || 'Satwa tidak dikenali.');
+            const err = new Error(data.message || 'Satwa tidak dikenali.');
+            err.code = data.code || null;
+            throw err;
         }
 
         const CLASS_MAP = {
