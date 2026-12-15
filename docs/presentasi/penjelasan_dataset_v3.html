@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset v3 ZooLens: apa yang kita lakukan</title>
+<style>
+  :root{--ink:#1f2933;--muted:#5f6b7a;--line:#e3e7ec;--bg:#f7f8fa;--card:#fff;
+        --blue:#2f6fde;--green:#1f9d63;--red:#d64545;--amber:#c98a12;--gray:#9aa5b1}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  h2{font-size:21px;margin:44px 0 10px;padding-top:6px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .lead{color:var(--muted);font-size:17px;margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .kpi{font-size:30px;font-weight:700;line-height:1.1}
+  .kpi small{font-size:14px;font-weight:500;color:var(--muted)}
+  .lab{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  .analogi{border-left:4px solid var(--amber);background:#fff8ea}
+  .say{border-left:4px solid var(--blue);background:#eef4ff}
+  .warn{border-left:4px solid var(--red);background:#fff1f1}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .good{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}
+  /* langkah */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps>li{position:relative;padding:14px 16px 14px 58px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+  .steps>li:before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;
+       background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps b.t{display:block;font-size:16.5px}
+  /* batang */
+  .bars{display:grid;grid-template-columns:110px 1fr 70px;gap:6px 10px;align-items:center;font-size:14px}
+  .track{background:#edf0f3;border-radius:4px;height:18px;position:relative;overflow:hidden}
+  .fill{height:100%;border-radius:4px}
+  .pair .fill.a{background:var(--gray)} .pair .fill.b{background:var(--green)}
+  .legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 10px}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  /* corong */
+  .funnel{display:flex;flex-direction:column;gap:6px}
+  .fr{display:flex;align-items:center;gap:10px;font-size:14px}
+  .fr .fb{background:var(--blue);color:#fff;border-radius:6px;padding:6px 10px;font-weight:600;white-space:nowrap}
+  .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:700px){.tl{grid-template-columns:1fr}.bars{grid-template-columns:90px 1fr 60px}}
+  .ver h3{margin-top:0}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#eef1f4;color:var(--muted);margin-right:4px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 4px}
+  .toc a{color:var(--blue);text-decoration:none;margin-right:14px;font-size:14px}
+  .foot{color:var(--muted);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Dataset v3 ZooLens: apa yang kita lakukan, dan kenapa berhasil</h1>
+<p class="lead">Bahan belajar untuk presentasi progress report. Joseph, Dataset &amp; Evaluation. Disusun 3 Desember 2026.</p>
+
+<div class="toc card">
+  <a href="#ringkas">Ringkasan 30 detik</a><a href="#awal">Masalah awal</a><a href="#permintaan">Permintaan dosen</a>
+  <a href="#langkah">Langkah v3</a><a href="#hasil">Hasil dataset</a><a href="#bukti">Bukti</a><a href="#batasan">Batasan</a><a href="#tanya">Tanya jawab</a>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="ringkas">1. Ringkasan 30 detik</h2>
+<div class="card say">
+  <p><b>Kalimat pembuka yang bisa kamu pakai:</b></p>
+  <p>"Bu, berdasarkan masukan Ibu, kami menambah kelas <i>non_class</i>, menaikkan jumlah data sesuai panduan Ultralytics
+  sekitar 1.500 gambar per kelas, dan mencampur satwa target, hewan lain, serta foto tanpa hewan. Datanya kami kumpulkan dari
+  Open Images, COCO, dan iNaturalist, lalu kami bersihkan dari foto kembar dan foto palsu seperti patung. Hasilnya 13.129 gambar
+  dengan kelas yang hampir seimbang. Pada 500 foto uji yang dibekukan sejak awal, recall naik dari 66% ke 96% dan alarm palsu turun dari 26% ke 2%."</p>
+</div>
+
+<div class="grid g4">
+  <div class="card"><div class="lab">Total gambar v3</div><div class="kpi">13.129</div><small>train 10.579 · val 1.325 · test 1.225</small></div>
+  <div class="card"><div class="lab">Kelas</div><div class="kpi">6</div><small>5 satwa + non_class, plus foto tanpa hewan</small></div>
+  <div class="card"><div class="lab">Keseimbangan kelas</div><div class="kpi">1,11 : 1 <small>dulu 5,5 : 1</small></div><small>kelas terbanyak : tersedikit</small></div>
+  <div class="card"><div class="lab">Recall uji 500 foto</div><div class="kpi good">96% <small>dulu 66%</small></div><small>model lama cand1 → model baru cand5</small></div>
+</div>
+
+<div class="card analogi">
+  <b>Analogi besar.</b> Model itu murid, dataset itu buku pelajarannya.
+  Dulu bukunya kebanyakan bab harimau, bab badaknya tipis, beberapa soal ujian ikut tercetak di buku, dan tidak ada bab
+  "ini bukan satwa kita". Di v3 kita menulis ulang bukunya: semua bab sama tebal, ada bab hewan lain dan foto kosong, halaman palsu
+  dan soal bocor dibuang. Lalu muridnya diuji dengan soal yang sudah kita kunci sejak awal.
+</div>
+
+<!-- ================================================================ -->
+<h2 id="awal">2. Dari mana kita mulai: v1 → v2 → v3</h2>
+<div class="tl">
+  <div class="card ver">
+    <h3>v1 <span class="tag">Okt 2026</span></h3>
+    <ul>
+      <li>Gabungan beberapa dataset Roboflow.</li>
+      <li>Hanya <b>55%</b> gambar yang berlabel.</li>
+      <li>Timpang <b class="bad">5,5 : 1</b>: harimau 849, badak hanya 154 gambar berlabel.</li>
+      <li>Ada gambar sama di train dan test (bocor).</li>
+    </ul>
+  </div>
+  <div class="card ver">
+    <h3>v2 <span class="tag">15 Nov</span></h3>
+    <ul>
+      <li>Kebocoran antar split dibereskan.</li>
+      <li>+497 badak, +454 gajah dari Open Images, dicek satu per satu.</li>
+      <li>Timpang turun ke <b>1,57 : 1</b>.</li>
+      <li>Masih 5 kelas, tanpa hewan lain, tanpa foto kosong.</li>
+    </ul>
+  </div>
+  <div class="card ver">
+    <h3>v3 <span class="tag">21 Nov</span></h3>
+    <ul>
+      <li>+ kelas <b>non_class</b> (hewan lain).</li>
+      <li>+ foto tanpa hewan (background) 9,7%.</li>
+      <li>Sekitar 1.500 gambar train per satwa.</li>
+      <li>Seimbang <b class="good">1,11 : 1</b>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Kenapa model lama gagal (bukti dari uji 500 foto dengan model lama cand1)</h3>
+  <ul>
+    <li><b>Badak hanya ditemukan 30%</b> dan gajah 45%, karena datanya paling sedikit.</li>
+    <li><b>Separuh foto hewan lain dikira satwa target</b> (50%): rusa, unta, singa dikira jerapah; lynx dikira harimau.
+      Model tidak pernah diajari "ini bukan satwa kita", jadi semua hewan dipaksa masuk salah satu dari 5 kelas.</li>
+  </ul>
+  <p>Dua masalah ini yang dijawab langsung oleh v3: data badak/gajah ditambah, dan kelas <i>non_class</i> dibuat.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="permintaan">3. Permintaan Bu Liliana (20 November) dan jawaban kita</h2>
+<table class="card" style="padding:0">
+  <tr><th>Permintaan</th><th>Yang kita lakukan</th></tr>
+  <tr><td>1. Tambah kelas <i>non_class</i></td><td>Kelas ID 5 untuk semua hewan selain 5 satwa target. Foto tanpa hewan sama sekali tidak dijadikan kelas, tapi
+      disimpan sebagai <b>background</b> (file label kosong). Ini cara standar YOLO untuk mengajari "di sini tidak ada apa-apa".</td></tr>
+  <tr><td>2. Perbanyak data, jumlahnya berdasarkan riset</td><td>Acuan: panduan Ultralytics (pembuat YOLO) minimal <b>1.500 gambar per kelas</b> dan background 0–10%.
+      Pembanding: African Wildlife Dataset hanya sekitar 376 gambar per kelas, dan penelitian Hjort-YOLO dengan YOLO11n di dataset itu sudah mendapat mAP50 0,88–0,95.
+      Jadi 1.500 per kelas adalah target yang aman.</td></tr>
+  <tr><td>3. Pilih: train ulang dengan data lebih banyak, atau data baru yang besar</td><td>Kita pilih <b>memperluas v2 menjadi v3</b> (data lama dipertahankan, ditambah data baru), lalu
+      <b>train ulang dari bobot pretrained</b>. Alasannya: data lama sudah dibersihkan dan test lama bisa dipakai lagi sebagai pembanding yang adil.</td></tr>
+  <tr><td>4. Campur satwa target, hewan lain, dan tanpa hewan</td><td>Train v3 berisi satwa target sekitar 1.500 per kelas, <i>non_class</i> 2.276 gambar, dan foto tanpa hewan 1.031 (9,7%).
+      Test v3 juga berisi ketiganya.</td></tr>
+</table>
+
+<!-- ================================================================ -->
+<h2 id="langkah">4. Langkah membuat v3</h2>
+<ol class="steps">
+  <li><b class="t">Hitung dulu, baru unduh</b>
+    Sebelum mengunduh apa pun, kita hitung berapa gambar yang tersedia per kelas di Open Images dan COCO.
+    Hasilnya: gajah, jerapah, zebra cukup; harimau pas-pasan; <b>badak habis</b> (semua badak Open Images sudah dipakai di v2).
+    Jadi dari awal kita tahu badak butuh sumber lain.</li>
+
+  <li><b class="t">Ambil dari tiga sumber berlisensi terbuka</b>
+    <table>
+      <tr><th>Sumber</th><th>Untuk</th><th>Catatan</th></tr>
+      <tr><td>Open Images V7 (Google)</td><td>gajah, jerapah, zebra, harimau, non_class, background</td><td>Sudah ada kotak. Kita buang yang ditandai "gambar/patung" (IsDepiction) dan "satu kotak untuk satu kawanan" (IsGroupOf).</td></tr>
+      <tr><td>COCO 2017</td><td>gajah, jerapah, zebra</td><td>Sudah ada kotak. Lisensi ND (tidak boleh diubah) tidak dipakai karena foto kita perkecil.</td></tr>
+      <tr><td>iNaturalist</td><td>badak, harimau</td><td>Foto satwa asli (liar dan kebun binatang), <b>tanpa kotak</b>, jadi kotaknya kita buat sendiri (langkah 3).</td></tr>
+    </table>
+    <p>Lisensi tiap foto dicatat. Lisensi NC (non-komersial) boleh karena ini tugas kuliah (keputusan tim 21 Nov).</p></li>
+
+  <li><b class="t">Kotak badak dan harimau: AI menggambar, manusia mengoreksi</b>
+    Foto iNaturalist belum punya kotak. Kita pakai <b>YOLO-World</b>, model yang bisa mencari objek dari kata ("rhinoceros", "tiger"),
+    untuk membuat kotak awal. Diuji dulu pada 150 foto badak yang sudah berlabel: 87% badak ketemu dan 96% kotaknya benar. Lumayan, tapi belum cukup,
+    jadi <b>semua foto dicek manual</b> lewat halaman koreksi yang kita buat (tekan Enter kalau benar, X kalau dibuang, geser kotak kalau meleset).
+    <div class="grid g2" style="margin-top:10px">
+      <div><div class="lab">Badak (1.192 foto dicek)</div><div class="kpi">1.120 <small>dipakai · 72 dibuang · 1.814 kotak</small></div></div>
+      <div><div class="lab">Harimau (400 foto dicek)</div><div class="kpi">360 <small>dipakai · 40 dibuang</small></div></div>
+    </div>
+    <p>Yang dibuang contohnya jejak kaki di lumpur, bekas cakaran di pohon, harimau awetan, dan foto yang satwanya tidak kelihatan.</p>
+    <div class="analogi card" style="margin:8px 0 0">Analogi: AI seperti asisten yang menebalkan stabilo duluan, kita yang memeriksa dan membetulkan. Jauh lebih cepat daripada menggambar 1.800 kotak dari nol, tapi tetap diperiksa manusia.</div></li>
+
+  <li><b class="t">Buang foto kembar, terutama yang sama dengan soal ujian</b>
+    Tiap gambar diberi "sidik jari visual" (pHash). Dua gambar dengan sidik jari hampir sama dianggap kembar.
+    Ternyata COCO dan Open Images sama-sama mengambil foto dari Flickr, jadi ada foto yang muncul dua kali.
+    <ul>
+      <li><b>68 foto kembar dibuang</b>.</li>
+      <li><b class="bad">9 di antaranya sama persis dengan foto uji 500.</b> Kalau lolos, ujian kita bocor, karena model sudah pernah lihat soalnya.</li>
+      <li>17 sama dengan data train/val v2, 42 pasang kembar antar sumber baru.</li>
+    </ul></li>
+
+  <li><b class="t">Buang foto palsu</b>
+    Walaupun sudah difilter, Open Images masih berisi patung, boneka, lukisan, lampion, awetan museum.
+    Kita pakai dua "penyaring" otomatis untuk menandai yang mencurigakan, lalu <b>semua yang ditandai dilihat manusia</b>:
+    <ul>
+      <li><b>CLIP</b> (model yang paham gambar dan teks): menandai foto yang lebih mirip "patung/mainan/lukisan" daripada "foto hewan asli".</li>
+      <li><b>YOLO-World</b> untuk folder foto tanpa hewan: menandai foto yang ternyata ada hewannya (burung, lebah, anjing).</li>
+    </ul>
+    <p><b>221 foto dibuang.</b> Jerapah paling parah: dari 75 yang ditandai, hanya 10 jerapah asli.
+    Lalu kita ambil sampel acak 60 foto yang <i>tidak</i> ditandai per kelas: palsunya 0 (gajah), 1 (harimau), 3 (jerapah). Artinya yang tersisa sudah bersih.</p></li>
+
+  <li><b class="t">Bagi train / val / test dengan aturan anti-bocor</b>
+    <ul>
+      <li>Semua data v2 disalin apa adanya. <b>259 gambar test lama tidak diubah sedikit pun</b> (dicek per file), supaya model lama dan baru bisa diadu dengan soal yang sama.</li>
+      <li>Data baru dibagi 80/10/10 per sumber, sehingga test v3 juga berisi non_class dan foto tanpa hewan.</li>
+      <li>Foto yang mirip selalu masuk split yang sama. Foto iNaturalist dari <b>pengguna yang sama</b> juga satu split, karena satu orang sering memotret harimau yang sama di kandang yang sama.</li>
+      <li>Skripnya otomatis <b>berhenti</b> kalau menemukan satu saja gambar yang mirip foto uji 500. Hasil: 0.</li>
+    </ul></li>
+
+  <li><b class="t">Audit terakhir</b>
+    Dicek ulang dengan skrip audit: 0 pasangan mirip lintas split, 0 duplikat persis, dan jumlah label kosong (1.289) persis sama dengan jumlah foto background,
+    artinya tidak ada label yang hilang tanpa sengaja.</li>
+</ol>
+
+<div class="card">
+  <h3>Corong data tambahan</h3>
+  <div class="funnel">
+    <div class="fr"><span class="fb" style="width:100%">9.983 foto dikumpulkan</span></div>
+    <div class="fr"><span class="fb" style="width:96%;background:#4a82e3">−68 kembar · −221 palsu/tidak jelas (sumber umum)</span></div>
+    <div class="fr"><span class="fb" style="width:92%;background:#6896e8">−72 badak · −40 harimau (koreksi manual)</span></div>
+    <div class="fr"><span class="fb" style="width:88%;background:var(--green)">9.582 foto baru masuk v3</span></div>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">9.983 = 8.391 Open Images/COCO + 1.192 badak + 400 harimau iNaturalist. Ditambah 3.547 gambar v2 = 13.129.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="hasil">5. Hasil: isi dataset v3</h2>
+<div class="card">
+  <h3>Gambar train per kelas: v2 vs v3</h3>
+  <div class="legend"><span><span class="dot" style="background:var(--gray)"></span>v2</span><span><span class="dot" style="background:var(--green)"></span>v3</span><span>garis = target 1.500</span></div>
+  <div class="bars pair" id="trainbars"></div>
+</div>
+
+<table class="card" style="padding:0">
+  <tr><th>Split</th><th class="n">Gambar</th><th class="n">Gajah</th><th class="n">Jerapah</th><th class="n">Zebra</th><th class="n">Harimau</th><th class="n">Badak</th><th class="n">non_class</th><th class="n">Tanpa hewan</th></tr>
+  <tr><td>train</td><td class="n">10.579</td><td class="n">1.500</td><td class="n">1.496</td><td class="n">1.520</td><td class="n">1.608</td><td class="n">1.452</td><td class="n">2.276</td><td class="n">1.031</td></tr>
+  <tr><td>val</td><td class="n">1.325</td><td class="n">182</td><td class="n">185</td><td class="n">188</td><td class="n">204</td><td class="n">186</td><td class="n">291</td><td class="n">129</td></tr>
+  <tr><td>test</td><td class="n">1.225</td><td class="n">137</td><td class="n">190</td><td class="n">190</td><td class="n">203</td><td class="n">133</td><td class="n">286</td><td class="n">129</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted)">Angka kelas = jumlah gambar yang berisi kelas itu (satu gambar bisa berisi beberapa kelas).</p>
+
+<!-- ================================================================ -->
+<h2 id="bukti">6. Bukti bahwa v3 berhasil</h2>
+<div class="card">
+  <p>Model baru <b>cand5</b> (dilatih Bryan di v3) dan model lama <b>cand1</b> (dilatih di v2) diuji pada <b>500 foto beku</b>:
+  250 foto berisi satwa target dan 250 tanpa satwa target, dikunci beserta kriteria penilaiannya pada 17 November, sebelum v3 dibuat.
+  Kedua model diuji dengan aturan yang sama, confidence ≥ 0,5.</p>
+  <div class="legend"><span><span class="dot" style="background:var(--gray)"></span>cand1 (lama)</span><span><span class="dot" style="background:var(--green)"></span>cand5 (baru, v3)</span></div>
+  <h3>Recall per satwa (berapa persen satwa ditemukan dengan kelas benar)</h3>
+  <div class="bars pair" id="recbars"></div>
+  <h3 style="margin-top:22px">Alarm palsu per jenis foto tanpa satwa target (makin kecil makin baik)</h3>
+  <div class="bars pair" id="fpbars"></div>
+</div>
+
+<table class="card" style="padding:0">
+  <tr><th>Ukuran (491 foto)</th><th class="n">cand1</th><th class="n">cand5</th><th>Artinya</th></tr>
+  <tr><td>Recall</td><td class="n">65,6%</td><td class="n good">96,3%</td><td>dari 100 satwa, 96 ditemukan dengan nama benar</td></tr>
+  <tr><td>Precision</td><td class="n">70,5%</td><td class="n good">97,9%</td><td>kalau model bilang "badak", 98% benar badak</td></tr>
+  <tr><td>False positive rate</td><td class="n">26,4%</td><td class="n good">2,0%</td><td>foto tanpa satwa target yang salah dikira ada satwa</td></tr>
+  <tr><td>Foto kebun binatang asli milik tim (18)</td><td class="n">33%</td><td class="n good">100%</td><td>paling mirip pemakaian sungguhan</td></tr>
+</table>
+<div class="card">
+  <p><b>Kenapa bisa naik sebesar ini?</b> Dua sebab yang langsung terhubung ke v3:</p>
+  <ol>
+    <li><b>Badak dan gajah</b> sekarang punya data sebanyak kelas lain: 30% → 92% dan 45% → 98%.</li>
+    <li><b>Kelas non_class bekerja:</b> 93 dari 100 foto hewan lain dijawab "non_class". Hasilnya, alarm palsu di foto hewan lain turun dari 50% ke 2%.</li>
+  </ol>
+  <p>Selisih ini juga diuji statistik (uji McNemar per foto): cand5 benar tapi cand1 salah di 140 foto, sebaliknya hanya 5 foto. Jadi bukan kebetulan.</p>
+  <p>Angka Bryan (mAP50 0,91) dihitung di validation set dengan confidence 0,25, jadi berbeda dari angka uji 500 ini. Keduanya saling melengkapi.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="batasan">7. Batasan yang kita akui (lebih baik kita yang bilang duluan)</h2>
+<div class="card warn">
+  <ol>
+    <li><b>6 foto zebra di uji 500 ternyata ada di data training lama</b> dalam versi yang sudah diedit Roboflow (dipotong, hitam-putih),
+        sehingga lolos dari pengecekan awal. Foto itu sudah ada sejak v1, jadi model lama dan baru sama-sama pernah melihatnya.
+        Kalau 6 foto itu dikeluarkan, hasil hampir sama (cand5 recall 96,6%). Subset uji tidak kita ubah, supaya tetap jujur.</li>
+    <li><b>89% foto uji berasal dari Open Images</b>, sumber yang sama dengan banyak data v3. Fotonya berbeda, tapi gayanya mirip.
+        Di foto dari sumber lain cand5 juga jauh lebih baik (foto tim 33% → 100%, iNaturalist 38% → 88%), tapi jumlahnya kecil.</li>
+    <li>Kesalahan yang tersisa: <b>badak kadang dikira gajah</b> (3 foto), dan satwa yang tertutup berat masih paling sulit.</li>
+    <li>Data tidak mencapai 10.000 objek per kelas (saran tertinggi Ultralytics); itu tidak realistis untuk badak dari sumber berlisensi terbuka.</li>
+  </ol>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="tanya">8. Kemungkinan pertanyaan Bu Liliana</h2>
+<details><summary>Kenapa 1.500 gambar per kelas? Dasarnya apa?</summary>
+  <p>Panduan resmi Ultralytics (pembuat YOLO) merekomendasikan minimal 1.500 gambar per kelas. Sebagai pembanding, African Wildlife Dataset hanya sekitar 376 per kelas
+  dan YOLO11n sudah mencapai mAP50 0,88–0,95 di sana (penelitian Hjort-YOLO). Jadi 1.500 memberi ruang aman, apalagi foto kita lebih beragam.</p></details>
+<details><summary>Kenapa memperluas v2, bukan dataset baru dari nol?</summary>
+  <p>Data v2 sudah dibersihkan dan diaudit, dan test v2 dipakai sebagai pembanding. Kalau mulai dari nol, kita kehilangan dua-duanya dan tidak bisa membuktikan model baru lebih baik.</p></details>
+<details><summary>Apa bedanya non_class dan foto tanpa hewan?</summary>
+  <p><b>non_class</b> = ada hewan, tapi bukan 5 satwa kita (singa, rusa, burung). Diberi kotak, kelas 5.
+  <b>Foto tanpa hewan</b> (background) = tidak ada hewan sama sekali (pohon, gedung, orang). File labelnya kosong. Ini cara standar YOLO; kalau dijadikan kelas,
+  model harus menggambar kotak untuk "tidak ada apa-apa", yang tidak masuk akal.</p></details>
+<details><summary>Kotak badak dibuat AI, apakah bisa dipercaya?</summary>
+  <p>AI hanya membuat kotak awal. Ke-1.592 foto badak dan harimau dicek manual satu per satu; 112 dibuang dan kotak yang meleset dibetulkan.
+  AI-nya diuji dulu pada 150 foto badak berlabel (87% ketemu, 96% kotak benar) sebelum dipakai.</p></details>
+<details><summary>Bagaimana memastikan data uji tidak bocor ke training?</summary>
+  <p>Tiga lapis: (1) ID foto uji dikecualikan saat memilih data, (2) sidik jari visual pHash membandingkan semua gambar baru dengan 500 foto uji,
+  (3) skrip pembagi split berhenti sendiri kalau ada yang mirip. Lapis kedua sempat menangkap 9 foto COCO yang sama persis dengan foto uji.
+  Pemeriksaan ulang yang lebih longgar menemukan 6 foto zebra lama, yang kita laporkan terbuka.</p></details>
+<details><summary>Kenapa hasil uji 500 (96%) beda dengan angka Bryan (mAP50 91%)?</summary>
+  <p>Ukurannya berbeda. mAP50 menilai setiap kotak di validation set pada confidence 0,25. Uji 500 menilai per foto (satwanya ditemukan atau tidak, kelasnya benar atau tidak)
+  pada confidence 0,5, dengan foto yang dikunci sebelumnya. Yang penting, keduanya menunjukkan model baru bagus, dan uji 500 menunjukkan model baru jauh lebih baik dari model lama pada soal yang sama.</p></details>
+<details><summary>Lisensinya aman?</summary>
+  <p>Semua foto berlisensi terbuka dan dicatat per foto (CC BY, CC BY-SA, CC0, dan CC BY-NC untuk sebagian). NC artinya non-komersial, cocok untuk tugas kuliah.
+  Lisensi ND (tidak boleh diubah) tidak dipakai karena foto kita perkecil.</p></details>
+<details><summary>Kenapa model final YOLO11s, bukan YOLO11n?</summary>
+  <p>Itu pilihan Bryan saat training (lihat laporannya). Ukuran file lebih besar (19 MB vs 5,5 MB), tapi di laptop waktu deteksinya tetap sekitar 90 ms per foto, sama dengan model lama.</p></details>
+
+<p class="foot">Sumber angka: docs/DATASET_V3_RISET_KETERSEDIAAN.md, docs/CLASS_BALANCE_V2.md, docs/UJI_500_HASIL_CAND5.md,
+ml/uji500/cand5/perbandingan_cand1_cand5.md, D:\Project\DataSetZoo\ZooLens_final_v3\README.md.</p>
+</main>
+
+<script>
+function bars(id, rows, max, target, suffix){
+  const el=document.getElementById(id);
+  rows.forEach(([name,a,b])=>{
+    const t = target ? `<div style="position:absolute;left:${target/max*100}%;top:0;bottom:0;border-left:2px dashed #1f2933"></div>` : '';
+    el.insertAdjacentHTML('beforeend',
+      `<div>${name}</div><div><div class="track" style="margin-bottom:3px">${t}<div class="fill a" style="width:${a/max*100}%"></div></div>`+
+      `<div class="track">${t}<div class="fill b" style="width:${b/max*100}%"></div></div></div>`+
+      `<div style="font-size:13px;text-align:right;line-height:1.35"><span style="color:#7b8794">${a}${suffix}</span><br><b>${b}${suffix}</b></div>`);
+  });
+}
+bars('trainbars',[['Gajah',628,1500],['Jerapah',630,1496],['Zebra',433,1520],['Harimau',679,1608],['Badak',570,1452],['non_class',0,2276],['Tanpa hewan',0,1031]],2300,1500,'');
+bars('recbars',[['Gajah',44.9,98.0],['Jerapah',93.8,97.9],['Zebra',95.7,93.6],['Harimau',64.0,100],['Badak',29.8,91.5]],100,0,'%');
+bars('fpbars',[['Hewan lain',50.0,2.0],['Vegetasi lain',13.0,0],['Objek/orang',12.0,0],['Vegetasi rimbun',6.5,6.5]],60,0,'%');
+</script>
+</body>
+</html>

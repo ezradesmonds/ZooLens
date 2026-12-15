@@ -1,0 +1,501 @@
+no,file,kelas_prediksi,confidence,jumlah_deteksi,semua_deteksi,kelas_teratas
+1,P_elephant_001.jpg,elephant,0.8647,1,elephant 0.86,elephant
+2,P_elephant_002.jpg,elephant,0.9046,1,elephant 0.90,elephant
+3,P_elephant_003.jpg,elephant,0.9061,1,elephant 0.91,elephant
+4,P_elephant_004.jpg,elephant,0.8597,1,elephant 0.86,elephant
+5,P_elephant_005.jpg,elephant,0.8437,1,elephant 0.84,elephant
+6,P_elephant_006.jpg,elephant,0.9086,1,elephant 0.91,elephant
+7,P_elephant_007.jpg,elephant,0.8736,1,elephant 0.87,elephant
+8,P_elephant_008.jpg,elephant,0.9143,1,elephant 0.91,elephant
+9,P_elephant_009.jpg,elephant,0.8815,1,elephant 0.88,elephant
+10,P_elephant_010.jpg,elephant,0.8607,1,elephant 0.86,elephant
+11,P_elephant_011.jpg,elephant,0.8719,1,elephant 0.87,elephant
+12,P_elephant_012.jpg,elephant,0.9223,1,elephant 0.92,elephant
+13,P_elephant_013.jpg,elephant,0.8816,1,elephant 0.88,elephant
+14,P_elephant_014.jpg,elephant,0.8226,1,elephant 0.82,elephant
+15,P_elephant_015.jpg,elephant,0.8891,1,elephant 0.89,elephant
+16,P_elephant_016.jpg,elephant,0.8946,1,elephant 0.89,elephant
+17,P_elephant_017.jpg,elephant,0.9098,1,elephant 0.91,elephant
+18,P_elephant_018.jpg,elephant,0.7048,1,elephant 0.70,elephant
+19,P_elephant_019.jpg,elephant,0.9334,1,elephant 0.93,elephant
+20,P_elephant_020.jpg,elephant,0.9206,1,elephant 0.92,elephant
+21,P_elephant_021.jpg,elephant,0.8831,1,elephant 0.88,elephant
+22,P_elephant_022.jpg,elephant,0.8204,1,elephant 0.82,elephant
+23,P_elephant_023.jpg,elephant,0.8808,1,elephant 0.88,elephant
+24,P_elephant_024.jpg,,,0,,
+25,P_elephant_025.jpg,elephant,0.8067,1,elephant 0.81,elephant
+26,P_elephant_026.jpg,elephant,0.8598,1,elephant 0.86,elephant
+27,P_elephant_027.jpg,elephant,0.8708,1,elephant 0.87,elephant
+28,P_elephant_028.jpg,elephant,0.8699,1,elephant 0.87,elephant
+29,P_elephant_029.jpg,elephant,0.8489,1,elephant 0.85,elephant
+30,P_elephant_030.jpg,elephant,0.7789,1,elephant 0.78,elephant
+31,P_elephant_031.jpg,elephant,0.8414,1,elephant 0.84,elephant
+32,P_elephant_032.jpg,elephant,0.8876,1,elephant 0.89,elephant
+33,P_elephant_033.jpg,elephant,0.8784,1,elephant 0.88,elephant
+34,P_elephant_034.jpg,elephant,0.6621,1,elephant 0.66,elephant
+35,P_elephant_035.jpg,elephant,0.8539,1,elephant 0.85,elephant
+36,P_elephant_036.jpg,elephant,0.8296,1,elephant 0.83,elephant
+37,P_elephant_037.jpg,elephant,0.8664,1,elephant 0.87,elephant
+38,P_elephant_038.jpg,elephant,0.9065,1,elephant 0.91,elephant
+39,P_elephant_039.jpg,elephant,0.8920,1,elephant 0.89,elephant
+40,P_elephant_040.jpg,elephant,0.8118,1,elephant 0.81,elephant
+41,P_elephant_041.jpg,elephant,0.8615,1,elephant 0.86,elephant
+42,P_elephant_042.jpg,elephant,0.8775,1,elephant 0.88,elephant
+43,P_elephant_043.jpg,elephant,0.9005,1,elephant 0.90,elephant
+44,P_elephant_044.jpg,elephant,0.9202,1,elephant 0.92,elephant
+45,P_elephant_045.jpg,elephant,0.8995,1,elephant 0.90,elephant
+46,P_elephant_046.jpg,elephant,0.8713,1,elephant 0.87,elephant
+47,P_elephant_047.jpg,elephant,0.8469,1,elephant 0.85,elephant
+48,P_elephant_048.jpg,elephant,0.9055,1,elephant 0.91,elephant
+49,P_elephant_049.jpg,elephant,0.8068,1,elephant 0.81,elephant
+50,P_elephant_050.jpg,elephant,0.9264,1,elephant 0.93,elephant
+51,P_giraffe_001.jpg,giraffe,0.8765,1,giraffe 0.88,giraffe
+52,P_giraffe_002.jpg,giraffe,0.9322,1,giraffe 0.93,giraffe
+53,P_giraffe_003.jpg,giraffe,0.8692,1,giraffe 0.87,giraffe
+54,P_giraffe_004.jpg,giraffe,0.8076,1,giraffe 0.81,giraffe
+55,P_giraffe_005.jpg,giraffe,0.9173,1,giraffe 0.92,giraffe
+56,P_giraffe_006.jpg,giraffe,0.8040,1,giraffe 0.80,giraffe
+57,P_giraffe_007.jpg,giraffe,0.9150,1,giraffe 0.91,giraffe
+58,P_giraffe_008.jpg,giraffe,0.9312,1,giraffe 0.93,giraffe
+59,P_giraffe_009.jpg,giraffe,0.8012,1,giraffe 0.80,giraffe
+60,P_giraffe_010.jpg,giraffe,0.9050,1,giraffe 0.91,giraffe
+61,P_giraffe_011.jpg,giraffe,0.8058,1,giraffe 0.81,giraffe
+62,P_giraffe_012.jpg,giraffe,0.9101,1,giraffe 0.91,giraffe
+63,P_giraffe_013.jpg,giraffe,0.9446,1,giraffe 0.94,giraffe
+64,P_giraffe_014.jpg,giraffe,0.9014,1,giraffe 0.90,giraffe
+65,P_giraffe_015.jpg,giraffe,0.8567,1,giraffe 0.86,giraffe
+66,P_giraffe_016.jpg,giraffe,0.9344,1,giraffe 0.93,giraffe
+67,P_giraffe_017.jpg,giraffe,0.7524,1,giraffe 0.75,giraffe
+68,P_giraffe_018.jpg,giraffe,0.7986,1,giraffe 0.80,giraffe
+69,P_giraffe_019.jpg,giraffe,0.9076,1,giraffe 0.91,giraffe
+70,P_giraffe_020.jpg,giraffe,0.9306,1,giraffe 0.93,giraffe
+71,P_giraffe_021.jpg,,,0,,
+72,P_giraffe_022.jpg,giraffe,0.7684,1,giraffe 0.77,giraffe
+73,P_giraffe_023.jpg,giraffe,0.9147,1,giraffe 0.91,giraffe
+74,P_giraffe_024.jpg,giraffe,0.7648,1,giraffe 0.76,giraffe
+75,P_giraffe_025.jpg,giraffe,0.8564,1,giraffe 0.86,giraffe
+76,P_giraffe_026.jpg,giraffe,0.6922,1,giraffe 0.69,giraffe
+77,P_giraffe_027.jpg,giraffe,0.8960,1,giraffe 0.90,giraffe
+78,P_giraffe_028.jpg,giraffe,0.8429,2,giraffe 0.84; giraffe 0.55,giraffe
+79,P_giraffe_029.jpg,giraffe,0.7104,1,giraffe 0.71,giraffe
+80,P_giraffe_030.jpg,giraffe,0.7393,1,giraffe 0.74,giraffe
+81,P_giraffe_031.jpg,giraffe,0.8858,1,giraffe 0.89,giraffe
+82,P_giraffe_032.jpg,giraffe,0.8841,1,giraffe 0.88,giraffe
+83,P_giraffe_033.jpg,giraffe,0.9024,1,giraffe 0.90,giraffe
+84,P_giraffe_034.jpg,giraffe,0.9096,1,giraffe 0.91,giraffe
+85,P_giraffe_035.jpg,giraffe,0.8556,1,giraffe 0.86,giraffe
+86,P_giraffe_036.jpg,giraffe,0.9175,1,giraffe 0.92,giraffe
+87,P_giraffe_037.jpg,giraffe,0.9007,1,giraffe 0.90,giraffe
+88,P_giraffe_038.jpg,giraffe,0.9073,1,giraffe 0.91,giraffe
+89,P_giraffe_039.jpg,giraffe,0.8459,1,giraffe 0.85,giraffe
+90,P_giraffe_040.jpg,giraffe,0.9209,1,giraffe 0.92,giraffe
+91,P_giraffe_041.jpg,giraffe,0.8097,1,giraffe 0.81,giraffe
+92,P_giraffe_042.jpg,giraffe,0.9353,1,giraffe 0.94,giraffe
+93,P_giraffe_043.jpg,giraffe,0.8565,1,giraffe 0.86,giraffe
+94,P_giraffe_044.jpg,giraffe,0.8968,1,giraffe 0.90,giraffe
+95,P_giraffe_045.jpg,giraffe,0.8368,2,giraffe 0.84; giraffe 0.52,giraffe
+96,P_giraffe_046.jpg,giraffe,0.8512,1,giraffe 0.85,giraffe
+97,P_giraffe_047.jpg,giraffe,0.6658,1,giraffe 0.67,giraffe
+98,P_giraffe_048.jpg,giraffe,0.9209,1,giraffe 0.92,giraffe
+99,P_giraffe_049.jpg,giraffe,0.8868,1,giraffe 0.89,giraffe
+100,P_giraffe_050.jpg,giraffe,0.8726,1,giraffe 0.87,giraffe
+101,P_zebra_001.jpg,zebra,0.9495,1,zebra 0.95,zebra
+102,P_zebra_002.jpg,zebra,0.9403,1,zebra 0.94,zebra
+103,P_zebra_003.jpg,zebra,0.9256,1,zebra 0.93,zebra
+104,P_zebra_004.jpg,zebra,0.8955,1,zebra 0.90,zebra
+105,P_zebra_005.jpg,zebra,0.9347,1,zebra 0.93,zebra
+106,P_zebra_006.jpg,zebra,0.9109,3,zebra 0.91; zebra 0.91; zebra 0.88,zebra
+107,P_zebra_007.jpg,zebra,0.9284,1,zebra 0.93,zebra
+108,P_zebra_008.jpg,zebra,0.9361,1,zebra 0.94,zebra
+109,P_zebra_009.jpg,zebra,0.9352,1,zebra 0.94,zebra
+110,P_zebra_010.jpg,zebra,0.8759,1,zebra 0.88,zebra
+111,P_zebra_011.jpg,zebra,0.9287,1,zebra 0.93,zebra
+112,P_zebra_012.jpg,zebra,0.9394,1,zebra 0.94,zebra
+113,P_zebra_013.jpg,zebra,0.8830,1,zebra 0.88,zebra
+114,P_zebra_014.jpg,zebra,0.9093,1,zebra 0.91,zebra
+115,P_zebra_015.jpg,,,0,,
+116,P_zebra_016.jpg,zebra,0.9427,1,zebra 0.94,zebra
+117,P_zebra_017.jpg,zebra,0.9281,1,zebra 0.93,zebra
+118,P_zebra_018.jpg,zebra,0.8963,2,zebra 0.90; zebra 0.63,zebra
+119,P_zebra_019.jpg,zebra,0.9198,1,zebra 0.92,zebra
+120,P_zebra_020.jpg,zebra,0.7846,1,zebra 0.78,zebra
+121,P_zebra_021.jpg,zebra,0.9650,1,zebra 0.97,zebra
+122,P_zebra_022.jpg,,,0,,
+123,P_zebra_023.jpg,zebra,0.9433,1,zebra 0.94,zebra
+124,P_zebra_024.jpg,elephant,0.6812,1,elephant 0.68,elephant
+125,P_zebra_025.jpg,rhinoceros,0.8524,1,rhinoceros 0.85,rhinoceros
+126,P_zebra_026.jpg,zebra,0.9095,1,zebra 0.91,zebra
+127,P_zebra_027.jpg,zebra,0.8656,1,zebra 0.87,zebra
+128,P_zebra_028.jpg,zebra,0.7473,1,zebra 0.75,zebra
+129,P_zebra_029.jpg,,,0,,
+130,P_zebra_030.jpg,zebra,0.9229,1,zebra 0.92,zebra
+131,P_zebra_031.jpg,zebra,0.9272,1,zebra 0.93,zebra
+132,P_zebra_032.jpg,zebra,0.8090,1,zebra 0.81,zebra
+133,P_zebra_033.jpg,zebra,0.9274,1,zebra 0.93; non_class 0.53,zebra
+134,P_zebra_034.jpg,zebra,0.8927,1,zebra 0.89,zebra
+135,P_zebra_035.jpg,zebra,0.8861,1,zebra 0.89,zebra
+136,P_zebra_036.jpg,zebra,0.9205,1,zebra 0.92,zebra
+137,P_zebra_037.jpg,zebra,0.9349,1,zebra 0.93,zebra
+138,P_zebra_038.jpg,zebra,0.9328,5,zebra 0.93; zebra 0.90; zebra 0.90; zebra 0.85; zebra 0.80,zebra
+139,P_zebra_039.jpg,zebra,0.9141,1,zebra 0.91,zebra
+140,P_zebra_040.jpg,zebra,0.8870,15,zebra 0.89; zebra 0.85; zebra 0.80; zebra 0.78; zebra 0.77; zebra 0.71; zebra 0.70; zebra 0.70; zebra 0.69; zebra 0.68; zebra 0.63; zebra 0.60; zebra 0.59; zebra 0.56; zebra 0.54,zebra
+141,P_zebra_041.jpg,zebra,0.8866,1,zebra 0.89,zebra
+142,P_zebra_042.jpg,zebra,0.9098,11,zebra 0.91; zebra 0.91; zebra 0.85; zebra 0.85; zebra 0.81; zebra 0.74; zebra 0.70; zebra 0.64; zebra 0.64; zebra 0.59; zebra 0.51,zebra
+143,P_zebra_043.jpg,zebra,0.9383,1,zebra 0.94,zebra
+144,P_zebra_044.jpg,zebra,0.9110,1,zebra 0.91,zebra
+145,P_zebra_045.jpg,zebra,0.8935,1,zebra 0.89,zebra
+146,P_zebra_046.jpg,zebra,0.8934,1,zebra 0.89,zebra
+147,P_zebra_047.jpg,zebra,0.9298,1,zebra 0.93,zebra
+148,P_zebra_048.jpg,zebra,0.9203,1,zebra 0.92,zebra
+149,P_zebra_049.jpg,zebra,0.8846,16,zebra 0.88; zebra 0.87; zebra 0.84; zebra 0.84; zebra 0.84; zebra 0.84; zebra 0.83; zebra 0.75; zebra 0.71; zebra 0.68; zebra 0.64; zebra 0.63; zebra 0.60; zebra 0.60; zebra 0.56; zebra 0.53,zebra
+150,P_zebra_050.jpg,zebra,0.8918,1,zebra 0.89,zebra
+151,P_tiger_001.jpg,tiger,0.8187,1,tiger 0.82,tiger
+152,P_tiger_002.jpg,tiger,0.9126,1,tiger 0.91,tiger
+153,P_tiger_003.jpg,tiger,0.8925,1,tiger 0.89,tiger
+154,P_tiger_004.jpg,tiger,0.9046,1,tiger 0.90,tiger
+155,P_tiger_005.jpg,tiger,0.8954,1,tiger 0.90,tiger
+156,P_tiger_006.jpg,tiger,0.9071,1,tiger 0.91,tiger
+157,P_tiger_007.jpg,tiger,0.8964,1,tiger 0.90,tiger
+158,P_tiger_008.jpg,tiger,0.8745,1,tiger 0.87,tiger
+159,P_tiger_009.jpg,tiger,0.9012,1,tiger 0.90,tiger
+160,P_tiger_010.jpg,tiger,0.9226,1,tiger 0.92,tiger
+161,P_tiger_011.jpg,tiger,0.9225,1,tiger 0.92,tiger
+162,P_tiger_012.jpg,tiger,0.9328,1,tiger 0.93,tiger
+163,P_tiger_013.jpg,tiger,0.9598,1,tiger 0.96,tiger
+164,P_tiger_014.jpg,tiger,0.8973,1,tiger 0.90,tiger
+165,P_tiger_015.jpg,tiger,0.8396,1,tiger 0.84,tiger
+166,P_tiger_016.jpg,tiger,0.9215,1,tiger 0.92,tiger
+167,P_tiger_017.jpg,tiger,0.8119,1,tiger 0.81,tiger
+168,P_tiger_018.jpg,tiger,0.9308,1,tiger 0.93,tiger
+169,P_tiger_019.jpg,tiger,0.8922,1,tiger 0.89,tiger
+170,P_tiger_020.jpg,tiger,0.9001,1,tiger 0.90,tiger
+171,P_tiger_021.jpg,tiger,0.8411,1,tiger 0.84,tiger
+172,P_tiger_022.jpg,tiger,0.8480,1,tiger 0.85,tiger
+173,P_tiger_023.jpg,tiger,0.8503,1,tiger 0.85,tiger
+174,P_tiger_024.jpg,tiger,0.8432,1,tiger 0.84,tiger
+175,P_tiger_025.jpg,tiger,0.8962,1,tiger 0.90,tiger
+176,P_tiger_026.jpg,tiger,0.7268,1,tiger 0.73,tiger
+177,P_tiger_027.jpg,tiger,0.6432,1,tiger 0.64,tiger
+178,P_tiger_028.jpg,tiger,0.9047,1,tiger 0.90,tiger
+179,P_tiger_029.jpg,tiger,0.7249,1,tiger 0.72,tiger
+180,P_tiger_030.jpg,tiger,0.8464,1,tiger 0.85,tiger
+181,P_tiger_031.jpg,tiger,0.7704,1,tiger 0.77,tiger
+182,P_tiger_032.jpg,tiger,0.6899,1,tiger 0.69,tiger
+183,P_tiger_033.jpg,tiger,0.7503,1,tiger 0.75,tiger
+184,P_tiger_034.jpg,tiger,0.8760,1,tiger 0.88,tiger
+185,P_tiger_035.jpg,tiger,0.8914,1,tiger 0.89,tiger
+186,P_tiger_036.jpg,tiger,0.8966,1,tiger 0.90,tiger
+187,P_tiger_037.jpg,tiger,0.7652,2,tiger 0.77; tiger 0.69,tiger
+188,P_tiger_038.jpg,tiger,0.9069,1,tiger 0.91,tiger
+189,P_tiger_039.jpg,tiger,0.8733,1,tiger 0.87,tiger
+190,P_tiger_040.jpg,tiger,0.8836,1,tiger 0.88,tiger
+191,P_tiger_041.jpg,tiger,0.9138,1,tiger 0.91,tiger
+192,P_tiger_042.jpg,tiger,0.9106,1,tiger 0.91,tiger
+193,P_tiger_043.jpg,tiger,0.9230,1,tiger 0.92,tiger
+194,P_tiger_044.jpg,tiger,0.8615,1,tiger 0.86,tiger
+195,P_tiger_045.jpg,tiger,0.7931,1,tiger 0.79,tiger
+196,P_tiger_046.jpg,tiger,0.5690,1,tiger 0.57,tiger
+197,P_tiger_047.jpg,tiger,0.8492,1,tiger 0.85,tiger
+198,P_tiger_048.jpg,tiger,0.9011,1,tiger 0.90,tiger
+199,P_tiger_049.jpg,tiger,0.8844,1,tiger 0.88,tiger
+200,P_tiger_050.jpg,tiger,0.8411,1,tiger 0.84,tiger
+201,P_rhinoceros_001.jpg,rhinoceros,0.9406,1,rhinoceros 0.94,rhinoceros
+202,P_rhinoceros_002.jpg,rhinoceros,0.9392,1,rhinoceros 0.94,rhinoceros
+203,P_rhinoceros_003.jpg,rhinoceros,0.8854,1,rhinoceros 0.89,rhinoceros
+204,P_rhinoceros_004.jpg,rhinoceros,0.9278,1,rhinoceros 0.93,rhinoceros
+205,P_rhinoceros_005.jpg,rhinoceros,0.9438,1,rhinoceros 0.94,rhinoceros
+206,P_rhinoceros_006.jpg,rhinoceros,0.8472,1,rhinoceros 0.85,rhinoceros
+207,P_rhinoceros_007.jpg,rhinoceros,0.9391,1,rhinoceros 0.94,rhinoceros
+208,P_rhinoceros_008.jpg,rhinoceros,0.9222,2,rhinoceros 0.92; rhinoceros 0.78,rhinoceros
+209,P_rhinoceros_009.jpg,rhinoceros,0.9309,2,rhinoceros 0.93; rhinoceros 0.88,rhinoceros
+210,P_rhinoceros_010.jpg,rhinoceros,0.9126,1,rhinoceros 0.91,rhinoceros
+211,P_rhinoceros_011.jpg,rhinoceros,0.9349,1,rhinoceros 0.93,rhinoceros
+212,P_rhinoceros_012.jpg,rhinoceros,0.9406,1,rhinoceros 0.94,rhinoceros
+213,P_rhinoceros_013.jpg,elephant,0.7627,1,elephant 0.76,elephant
+214,P_rhinoceros_014.jpg,rhinoceros,0.9453,1,rhinoceros 0.95,rhinoceros
+215,P_rhinoceros_015.jpg,rhinoceros,0.9166,1,rhinoceros 0.92,rhinoceros
+216,P_rhinoceros_016.jpg,rhinoceros,0.7703,1,rhinoceros 0.77,rhinoceros
+217,P_rhinoceros_017.jpg,rhinoceros,0.9042,1,rhinoceros 0.90,rhinoceros
+218,P_rhinoceros_018.jpg,rhinoceros,0.9347,1,rhinoceros 0.93,rhinoceros
+219,P_rhinoceros_019.jpg,rhinoceros,0.8709,1,rhinoceros 0.87,rhinoceros
+220,P_rhinoceros_020.jpg,rhinoceros,0.9165,1,rhinoceros 0.92,rhinoceros
+221,P_rhinoceros_021.jpg,rhinoceros,0.7916,1,rhinoceros 0.79,rhinoceros
+222,P_rhinoceros_022.jpg,,,0,non_class 0.62,non_class
+223,P_rhinoceros_023.jpg,,,0,,
+224,P_rhinoceros_024.jpg,,,0,,
+225,P_rhinoceros_025.jpg,rhinoceros,0.7961,1,rhinoceros 0.80,rhinoceros
+226,P_rhinoceros_026.jpg,rhinoceros,0.9016,1,rhinoceros 0.90,rhinoceros
+227,P_rhinoceros_027.jpg,rhinoceros,0.8056,1,rhinoceros 0.81,rhinoceros
+228,P_rhinoceros_028.jpg,,,0,,
+229,P_rhinoceros_029.jpg,rhinoceros,0.9031,1,rhinoceros 0.90,rhinoceros
+230,P_rhinoceros_030.jpg,rhinoceros,0.7079,1,rhinoceros 0.71,rhinoceros
+231,P_rhinoceros_031.jpg,rhinoceros,0.8633,1,rhinoceros 0.86,rhinoceros
+232,P_rhinoceros_032.jpg,rhinoceros,0.8726,1,rhinoceros 0.87,rhinoceros
+233,P_rhinoceros_033.jpg,rhinoceros,0.9104,1,rhinoceros 0.91,rhinoceros
+234,P_rhinoceros_034.jpg,rhinoceros,0.9240,1,rhinoceros 0.92,rhinoceros
+235,P_rhinoceros_035.jpg,rhinoceros,0.9341,1,rhinoceros 0.93,rhinoceros
+236,P_rhinoceros_036.jpg,rhinoceros,0.8971,1,rhinoceros 0.90,rhinoceros
+237,P_rhinoceros_037.jpg,elephant,0.7541,2,elephant 0.75; elephant 0.69,elephant
+238,P_rhinoceros_038.jpg,rhinoceros,0.9159,1,rhinoceros 0.92,rhinoceros
+239,P_rhinoceros_039.jpg,rhinoceros,0.9116,2,rhinoceros 0.91; rhinoceros 0.81,rhinoceros
+240,P_rhinoceros_040.jpg,elephant,0.5308,1,elephant 0.53,elephant
+241,P_rhinoceros_041.jpg,rhinoceros,0.9239,1,rhinoceros 0.92,rhinoceros
+242,P_rhinoceros_042.jpg,rhinoceros,0.9113,1,rhinoceros 0.91,rhinoceros
+243,P_rhinoceros_043.jpg,rhinoceros,0.8989,1,rhinoceros 0.90,rhinoceros
+244,P_rhinoceros_044.jpg,rhinoceros,0.8749,1,rhinoceros 0.87,rhinoceros
+245,P_rhinoceros_045.jpg,rhinoceros,0.7632,1,rhinoceros 0.76,rhinoceros
+246,P_rhinoceros_046.jpg,rhinoceros,0.9082,1,rhinoceros 0.91,rhinoceros
+247,P_rhinoceros_047.jpg,rhinoceros,0.9137,2,rhinoceros 0.91; rhinoceros 0.83,rhinoceros
+248,P_rhinoceros_048.jpg,rhinoceros,0.9173,1,rhinoceros 0.92,rhinoceros
+249,P_rhinoceros_049.jpg,rhinoceros,0.8915,1,rhinoceros 0.89,rhinoceros
+250,P_rhinoceros_050.jpg,rhinoceros,0.9170,2,rhinoceros 0.92; rhinoceros 0.67,rhinoceros
+251,N_vegetasi_001.jpg,,,0,,
+252,N_vegetasi_002.jpg,,,0,,
+253,N_vegetasi_003.jpg,,,0,,
+254,N_vegetasi_004.jpg,,,0,,
+255,N_vegetasi_005.jpg,elephant,0.5222,1,elephant 0.52,elephant
+256,N_vegetasi_006.jpg,,,0,,
+257,N_vegetasi_007.jpg,,,0,,
+258,N_vegetasi_008.jpg,,,0,,
+259,N_vegetasi_009.jpg,,,0,,
+260,N_vegetasi_010.jpg,,,0,,
+261,N_vegetasi_011.jpg,,,0,,
+262,N_vegetasi_012.jpg,,,0,non_class 0.86; non_class 0.83,non_class
+263,N_vegetasi_013.jpg,,,0,,
+264,N_vegetasi_014.jpg,,,0,,
+265,N_vegetasi_015.jpg,,,0,,
+266,N_vegetasi_016.jpg,,,0,,
+267,N_vegetasi_017.jpg,,,0,,
+268,N_vegetasi_018.jpg,,,0,,
+269,N_vegetasi_019.jpg,,,0,,
+270,N_vegetasi_020.jpg,,,0,,
+271,N_vegetasi_021.jpg,,,0,,
+272,N_vegetasi_022.jpg,,,0,,
+273,N_vegetasi_023.jpg,,,0,,
+274,N_vegetasi_024.jpg,,,0,,
+275,N_vegetasi_025.jpg,,,0,,
+276,N_vegetasi_026.jpg,,,0,,
+277,N_vegetasi_027.jpg,,,0,,
+278,N_vegetasi_028.jpg,,,0,,
+279,N_vegetasi_029.jpg,,,0,,
+280,N_vegetasi_030.jpg,elephant,0.7825,1,elephant 0.78,elephant
+281,N_vegetasi_031.jpg,,,0,,
+282,N_vegetasi_032.jpg,,,0,,
+283,N_vegetasi_033.jpg,,,0,,
+284,N_vegetasi_034.jpg,,,0,,
+285,N_vegetasi_035.jpg,,,0,,
+286,N_vegetasi_036.jpg,,,0,,
+287,N_vegetasi_037.jpg,,,0,,
+288,N_vegetasi_038.jpg,,,0,,
+289,N_vegetasi_039.jpg,rhinoceros,0.7869,1,rhinoceros 0.79,rhinoceros
+290,N_vegetasi_040.jpg,,,0,,
+291,N_vegetasi_041.jpg,,,0,,
+292,N_vegetasi_042.jpg,,,0,,
+293,N_vegetasi_043.jpg,,,0,,
+294,N_vegetasi_044.jpg,,,0,,
+295,N_vegetasi_045.jpg,,,0,,
+296,N_vegetasi_046.jpg,,,0,,
+297,N_vegetasi_047.jpg,,,0,,
+298,N_vegetasi_048.jpg,,,0,,
+299,N_vegetasi_049.jpg,,,0,,
+300,N_vegetasi_050.jpg,,,0,,
+301,N_vegetasi_051.jpg,,,0,,
+302,N_vegetasi_052.jpg,,,0,,
+303,N_vegetasi_053.jpg,,,0,,
+304,N_vegetasi_054.jpg,,,0,,
+305,N_vegetasi_055.jpg,,,0,,
+306,N_vegetasi_056.jpg,,,0,,
+307,N_vegetasi_057.jpg,,,0,,
+308,N_vegetasi_058.jpg,,,0,,
+309,N_vegetasi_059.jpg,,,0,,
+310,N_vegetasi_060.jpg,,,0,,
+311,N_vegetasi_061.jpg,,,0,,
+312,N_vegetasi_062.jpg,,,0,,
+313,N_vegetasi_063.jpg,,,0,,
+314,N_vegetasi_064.jpg,,,0,,
+315,N_vegetasi_065.jpg,,,0,,
+316,N_vegetasi_066.jpg,,,0,,
+317,N_vegetasi_067.jpg,,,0,,
+318,N_vegetasi_068.jpg,,,0,,
+319,N_vegetasi_069.jpg,,,0,,
+320,N_vegetasi_070.jpg,,,0,,
+321,N_vegetasi_071.jpg,,,0,,
+322,N_vegetasi_072.jpg,,,0,,
+323,N_vegetasi_073.jpg,,,0,,
+324,N_vegetasi_074.jpg,,,0,,
+325,N_vegetasi_075.jpg,,,0,,
+326,N_vegetasi_076.jpg,,,0,,
+327,N_vegetasi_077.jpg,,,0,,
+328,N_vegetasi_078.jpg,,,0,,
+329,N_vegetasi_079.jpg,,,0,non_class 0.52,non_class
+330,N_vegetasi_080.jpg,,,0,,
+331,N_vegetasi_081.jpg,,,0,,
+332,N_vegetasi_082.jpg,,,0,,
+333,N_vegetasi_083.jpg,,,0,,
+334,N_vegetasi_084.jpg,,,0,,
+335,N_vegetasi_085.jpg,,,0,,
+336,N_vegetasi_086.jpg,,,0,,
+337,N_vegetasi_087.jpg,,,0,,
+338,N_vegetasi_088.jpg,,,0,non_class 0.51,non_class
+339,N_vegetasi_089.jpg,,,0,,
+340,N_vegetasi_090.jpg,,,0,,
+341,N_vegetasi_091.jpg,,,0,,
+342,N_vegetasi_092.jpg,,,0,,
+343,N_vegetasi_093.jpg,,,0,,
+344,N_vegetasi_094.jpg,,,0,,
+345,N_vegetasi_095.jpg,,,0,,
+346,N_vegetasi_096.jpg,,,0,,
+347,N_vegetasi_097.jpg,,,0,,
+348,N_vegetasi_098.jpg,,,0,,
+349,N_vegetasi_099.jpg,,,0,,
+350,N_vegetasi_100.jpg,,,0,,
+351,N_hewan_lain_001.jpg,,,0,non_class 0.80; non_class 0.80,non_class
+352,N_hewan_lain_002.jpg,,,0,non_class 0.87,non_class
+353,N_hewan_lain_003.jpg,,,0,non_class 0.95,non_class
+354,N_hewan_lain_004.jpg,,,0,non_class 0.86,non_class
+355,N_hewan_lain_005.jpg,,,0,non_class 0.92,non_class
+356,N_hewan_lain_006.jpg,,,0,non_class 0.92,non_class
+357,N_hewan_lain_007.jpg,,,0,non_class 0.90,non_class
+358,N_hewan_lain_008.jpg,,,0,non_class 0.97,non_class
+359,N_hewan_lain_009.jpg,,,0,non_class 0.92,non_class
+360,N_hewan_lain_010.jpg,,,0,non_class 0.95,non_class
+361,N_hewan_lain_011.jpg,,,0,non_class 0.74,non_class
+362,N_hewan_lain_012.jpg,,,0,non_class 0.90; non_class 0.90,non_class
+363,N_hewan_lain_013.jpg,,,0,non_class 0.91,non_class
+364,N_hewan_lain_014.jpg,,,0,non_class 0.88,non_class
+365,N_hewan_lain_015.jpg,,,0,non_class 0.92,non_class
+366,N_hewan_lain_016.jpg,,,0,non_class 0.90,non_class
+367,N_hewan_lain_017.jpg,,,0,non_class 0.74,non_class
+368,N_hewan_lain_018.jpg,,,0,non_class 0.85,non_class
+369,N_hewan_lain_019.jpg,,,0,non_class 0.94,non_class
+370,N_hewan_lain_020.jpg,,,0,non_class 0.57,non_class
+371,N_hewan_lain_021.jpg,,,0,non_class 0.90,non_class
+372,N_hewan_lain_022.jpg,,,0,non_class 0.84,non_class
+373,N_hewan_lain_023.jpg,,,0,non_class 0.90,non_class
+374,N_hewan_lain_024.jpg,,,0,non_class 0.90,non_class
+375,N_hewan_lain_025.jpg,,,0,non_class 0.86,non_class
+376,N_hewan_lain_026.jpg,,,0,non_class 0.95; non_class 0.87,non_class
+377,N_hewan_lain_027.jpg,,,0,,
+378,N_hewan_lain_028.jpg,,,0,non_class 0.81; non_class 0.78; non_class 0.77; non_class 0.75; non_class 0.69; non_class 0.66; non_class 0.52,non_class
+379,N_hewan_lain_029.jpg,,,0,non_class 0.94,non_class
+380,N_hewan_lain_030.jpg,,,0,non_class 0.92,non_class
+381,N_hewan_lain_031.jpg,,,0,,
+382,N_hewan_lain_032.jpg,,,0,non_class 0.63,non_class
+383,N_hewan_lain_033.jpg,,,0,non_class 0.61; non_class 0.60,non_class
+384,N_hewan_lain_034.jpg,,,0,,
+385,N_hewan_lain_035.jpg,,,0,non_class 0.90; non_class 0.87,non_class
+386,N_hewan_lain_036.jpg,,,0,non_class 0.92; non_class 0.85; non_class 0.82; non_class 0.69; non_class 0.65,non_class
+387,N_hewan_lain_037.jpg,rhinoceros,0.6030,1,rhinoceros 0.60,rhinoceros
+388,N_hewan_lain_038.jpg,,,0,non_class 0.90,non_class
+389,N_hewan_lain_039.jpg,,,0,non_class 0.85,non_class
+390,N_hewan_lain_040.jpg,,,0,non_class 0.86; non_class 0.63,non_class
+391,N_hewan_lain_041.jpg,,,0,non_class 0.92,non_class
+392,N_hewan_lain_042.jpg,,,0,non_class 0.80; non_class 0.74; non_class 0.67,non_class
+393,N_hewan_lain_043.jpg,,,0,non_class 0.71,non_class
+394,N_hewan_lain_044.jpg,,,0,non_class 0.95,non_class
+395,N_hewan_lain_045.jpg,,,0,non_class 0.87,non_class
+396,N_hewan_lain_046.jpg,,,0,non_class 0.88,non_class
+397,N_hewan_lain_047.jpg,,,0,,
+398,N_hewan_lain_048.jpg,,,0,non_class 0.78,non_class
+399,N_hewan_lain_049.jpg,,,0,non_class 0.82; non_class 0.51,non_class
+400,N_hewan_lain_050.jpg,,,0,non_class 0.73; non_class 0.71,non_class
+401,N_hewan_lain_051.jpg,,,0,non_class 0.82; non_class 0.77; non_class 0.71; non_class 0.55; non_class 0.53,non_class
+402,N_hewan_lain_052.jpg,,,0,non_class 0.90,non_class
+403,N_hewan_lain_053.jpg,,,0,non_class 0.88,non_class
+404,N_hewan_lain_054.jpg,,,0,non_class 0.89,non_class
+405,N_hewan_lain_055.jpg,zebra,0.9575,1,zebra 0.96,zebra
+406,N_hewan_lain_056.jpg,,,0,non_class 0.89; non_class 0.88,non_class
+407,N_hewan_lain_057.jpg,,,0,non_class 0.94,non_class
+408,N_hewan_lain_058.jpg,,,0,non_class 0.83; non_class 0.82; non_class 0.79; non_class 0.74; non_class 0.70; non_class 0.70; non_class 0.67; non_class 0.56,non_class
+409,N_hewan_lain_059.jpg,,,0,non_class 0.92,non_class
+410,N_hewan_lain_060.jpg,,,0,non_class 0.86,non_class
+411,N_hewan_lain_061.jpg,,,0,non_class 0.83,non_class
+412,N_hewan_lain_062.jpg,,,0,non_class 0.91; non_class 0.86,non_class
+413,N_hewan_lain_063.jpg,,,0,non_class 0.55,non_class
+414,N_hewan_lain_064.jpg,,,0,non_class 0.86,non_class
+415,N_hewan_lain_065.jpg,,,0,non_class 0.93,non_class
+416,N_hewan_lain_066.jpg,,,0,non_class 0.75,non_class
+417,N_hewan_lain_067.jpg,,,0,non_class 0.93,non_class
+418,N_hewan_lain_068.jpg,,,0,non_class 0.74; non_class 0.66,non_class
+419,N_hewan_lain_069.jpg,,,0,non_class 0.85,non_class
+420,N_hewan_lain_070.jpg,,,0,non_class 0.91,non_class
+421,N_hewan_lain_071.jpg,,,0,non_class 0.79; non_class 0.66,non_class
+422,N_hewan_lain_072.jpg,,,0,non_class 0.77; non_class 0.69,non_class
+423,N_hewan_lain_073.jpg,,,0,non_class 0.81,non_class
+424,N_hewan_lain_074.jpg,,,0,non_class 0.80,non_class
+425,N_hewan_lain_075.jpg,,,0,non_class 0.91,non_class
+426,N_hewan_lain_076.jpg,,,0,non_class 0.87,non_class
+427,N_hewan_lain_077.jpg,,,0,non_class 0.94,non_class
+428,N_hewan_lain_078.jpg,,,0,non_class 0.89,non_class
+429,N_hewan_lain_079.jpg,,,0,non_class 0.91,non_class
+430,N_hewan_lain_080.jpg,,,0,non_class 0.91,non_class
+431,N_hewan_lain_081.jpg,,,0,non_class 0.86,non_class
+432,N_hewan_lain_082.jpg,,,0,non_class 0.88; non_class 0.58,non_class
+433,N_hewan_lain_083.jpg,,,0,non_class 0.71; non_class 0.63,non_class
+434,N_hewan_lain_084.jpg,,,0,non_class 0.91,non_class
+435,N_hewan_lain_085.jpg,,,0,non_class 0.92,non_class
+436,N_hewan_lain_086.jpg,,,0,non_class 0.93,non_class
+437,N_hewan_lain_087.jpg,,,0,non_class 0.85,non_class
+438,N_hewan_lain_088.jpg,,,0,non_class 0.82,non_class
+439,N_hewan_lain_089.jpg,,,0,non_class 0.92,non_class
+440,N_hewan_lain_090.jpg,,,0,non_class 0.85,non_class
+441,N_hewan_lain_091.jpg,,,0,non_class 0.94; non_class 0.93,non_class
+442,N_hewan_lain_092.jpg,,,0,,
+443,N_hewan_lain_093.jpg,,,0,non_class 0.82,non_class
+444,N_hewan_lain_094.jpg,,,0,non_class 0.94,non_class
+445,N_hewan_lain_095.jpg,,,0,non_class 0.83; non_class 0.82; non_class 0.81; non_class 0.65; non_class 0.59; non_class 0.53,non_class
+446,N_hewan_lain_096.jpg,,,0,non_class 0.88,non_class
+447,N_hewan_lain_097.jpg,,,0,non_class 0.90,non_class
+448,N_hewan_lain_098.jpg,,,0,non_class 0.83,non_class
+449,N_hewan_lain_099.jpg,,,0,non_class 0.93,non_class
+450,N_hewan_lain_100.jpg,,,0,non_class 0.94; non_class 0.94,non_class
+451,N_objek_001.jpg,,,0,,
+452,N_objek_002.jpg,,,0,,
+453,N_objek_003.jpg,,,0,,
+454,N_objek_004.jpg,,,0,,
+455,N_objek_005.jpg,,,0,,
+456,N_objek_006.jpg,,,0,,
+457,N_objek_007.jpg,,,0,,
+458,N_objek_008.jpg,,,0,,
+459,N_objek_009.jpg,,,0,,
+460,N_objek_010.jpg,,,0,,
+461,N_objek_011.jpg,,,0,,
+462,N_objek_012.jpg,,,0,,
+463,N_objek_013.jpg,,,0,,
+464,N_objek_014.jpg,,,0,,
+465,N_objek_015.jpg,,,0,,
+466,N_objek_016.jpg,,,0,,
+467,N_objek_017.jpg,,,0,,
+468,N_objek_018.jpg,,,0,,
+469,N_objek_019.jpg,,,0,,
+470,N_objek_020.jpg,,,0,,
+471,N_objek_021.jpg,,,0,,
+472,N_objek_022.jpg,,,0,,
+473,N_objek_023.jpg,,,0,,
+474,N_objek_024.jpg,,,0,,
+475,N_objek_025.jpg,,,0,,
+476,N_objek_026.jpg,,,0,,
+477,N_objek_027.jpg,,,0,,
+478,N_objek_028.jpg,,,0,,
+479,N_objek_029.jpg,,,0,,
+480,N_objek_030.jpg,,,0,,
+481,N_objek_031.jpg,,,0,,
+482,N_objek_032.jpg,,,0,,
+483,N_objek_033.jpg,,,0,,
+484,N_objek_034.jpg,,,0,,
+485,N_objek_035.jpg,,,0,,
+486,N_objek_036.jpg,,,0,,
+487,N_objek_037.jpg,,,0,,
+488,N_objek_038.jpg,,,0,,
+489,N_objek_039.jpg,,,0,,
+490,N_objek_040.jpg,,,0,,
+491,N_objek_041.jpg,,,0,,
+492,N_objek_042.jpg,,,0,,
+493,N_objek_043.jpg,,,0,,
+494,N_objek_044.jpg,,,0,,
+495,N_objek_045.jpg,,,0,,
+496,N_objek_046.jpg,,,0,,
+497,N_objek_047.jpg,,,0,,
+498,N_objek_048.jpg,,,0,,
+499,N_objek_049.jpg,,,0,,
+500,N_objek_050.jpg,,,0,,

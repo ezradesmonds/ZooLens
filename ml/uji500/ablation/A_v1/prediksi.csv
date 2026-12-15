@@ -1,0 +1,501 @@
+no,file,kelas_prediksi,confidence,jumlah_deteksi,semua_deteksi,kelas_teratas
+1,P_elephant_001.jpg,elephant,0.7835,1,elephant 0.78,elephant
+2,P_elephant_002.jpg,,,0,,
+3,P_elephant_003.jpg,elephant,0.8669,1,elephant 0.87,elephant
+4,P_elephant_004.jpg,elephant,0.7330,1,elephant 0.73,elephant
+5,P_elephant_005.jpg,elephant,0.8310,1,elephant 0.83,elephant
+6,P_elephant_006.jpg,elephant,0.9081,1,elephant 0.91,elephant
+7,P_elephant_007.jpg,,,0,,
+8,P_elephant_008.jpg,elephant,0.6078,1,elephant 0.61,elephant
+9,P_elephant_009.jpg,elephant,0.8323,1,elephant 0.83,elephant
+10,P_elephant_010.jpg,,,0,,
+11,P_elephant_011.jpg,,,0,,
+12,P_elephant_012.jpg,,,0,,
+13,P_elephant_013.jpg,elephant,0.8011,1,elephant 0.80,elephant
+14,P_elephant_014.jpg,,,0,,
+15,P_elephant_015.jpg,,,0,,
+16,P_elephant_016.jpg,elephant,0.7181,1,elephant 0.72,elephant
+17,P_elephant_017.jpg,giraffe,0.7171,1,giraffe 0.72,giraffe
+18,P_elephant_018.jpg,,,0,,
+19,P_elephant_019.jpg,elephant,0.7547,1,elephant 0.75,elephant
+20,P_elephant_020.jpg,elephant,0.8987,1,elephant 0.90,elephant
+21,P_elephant_021.jpg,,,0,,
+22,P_elephant_022.jpg,,,0,,
+23,P_elephant_023.jpg,,,0,,
+24,P_elephant_024.jpg,,,0,,
+25,P_elephant_025.jpg,tiger,0.7564,1,tiger 0.76,tiger
+26,P_elephant_026.jpg,elephant,0.7016,1,elephant 0.70,elephant
+27,P_elephant_027.jpg,,,0,,
+28,P_elephant_028.jpg,giraffe,0.5946,1,giraffe 0.59,giraffe
+29,P_elephant_029.jpg,,,0,,
+30,P_elephant_030.jpg,elephant,0.5874,1,elephant 0.59,elephant
+31,P_elephant_031.jpg,,,0,,
+32,P_elephant_032.jpg,tiger,0.8304,1,tiger 0.83,tiger
+33,P_elephant_033.jpg,tiger,0.8105,1,tiger 0.81,tiger
+34,P_elephant_034.jpg,elephant,0.6854,1,elephant 0.69,elephant
+35,P_elephant_035.jpg,,,0,,
+36,P_elephant_036.jpg,,,0,,
+37,P_elephant_037.jpg,rhinoceros,0.5097,1,rhinoceros 0.51,rhinoceros
+38,P_elephant_038.jpg,elephant,0.8513,1,elephant 0.85,elephant
+39,P_elephant_039.jpg,,,0,,
+40,P_elephant_040.jpg,elephant,0.8817,1,elephant 0.88,elephant
+41,P_elephant_041.jpg,,,0,,
+42,P_elephant_042.jpg,elephant,0.8387,1,elephant 0.84,elephant
+43,P_elephant_043.jpg,elephant,0.8722,1,elephant 0.87,elephant
+44,P_elephant_044.jpg,elephant,0.8571,1,elephant 0.86,elephant
+45,P_elephant_045.jpg,elephant,0.8792,1,elephant 0.88,elephant
+46,P_elephant_046.jpg,tiger,0.5823,1,tiger 0.58,tiger
+47,P_elephant_047.jpg,elephant,0.7654,1,elephant 0.77,elephant
+48,P_elephant_048.jpg,elephant,0.8582,1,elephant 0.86,elephant
+49,P_elephant_049.jpg,elephant,0.6800,1,elephant 0.68,elephant
+50,P_elephant_050.jpg,,,0,,
+51,P_giraffe_001.jpg,giraffe,0.8889,1,giraffe 0.89,giraffe
+52,P_giraffe_002.jpg,giraffe,0.8817,1,giraffe 0.88,giraffe
+53,P_giraffe_003.jpg,giraffe,0.8508,1,giraffe 0.85,giraffe
+54,P_giraffe_004.jpg,giraffe,0.7880,1,giraffe 0.79,giraffe
+55,P_giraffe_005.jpg,giraffe,0.8979,1,giraffe 0.90,giraffe
+56,P_giraffe_006.jpg,giraffe,0.7302,1,giraffe 0.73,giraffe
+57,P_giraffe_007.jpg,giraffe,0.8732,1,giraffe 0.87,giraffe
+58,P_giraffe_008.jpg,giraffe,0.8960,1,giraffe 0.90,giraffe
+59,P_giraffe_009.jpg,giraffe,0.8011,1,giraffe 0.80,giraffe
+60,P_giraffe_010.jpg,giraffe,0.9027,1,giraffe 0.90,giraffe
+61,P_giraffe_011.jpg,giraffe,0.8272,1,giraffe 0.83,giraffe
+62,P_giraffe_012.jpg,giraffe,0.9026,1,giraffe 0.90,giraffe
+63,P_giraffe_013.jpg,giraffe,0.9234,1,giraffe 0.92,giraffe
+64,P_giraffe_014.jpg,giraffe,0.8506,1,giraffe 0.85,giraffe
+65,P_giraffe_015.jpg,giraffe,0.7377,1,giraffe 0.74,giraffe
+66,P_giraffe_016.jpg,giraffe,0.9126,1,giraffe 0.91,giraffe
+67,P_giraffe_017.jpg,giraffe,0.8473,1,giraffe 0.85,giraffe
+68,P_giraffe_018.jpg,giraffe,0.6815,1,giraffe 0.68,giraffe
+69,P_giraffe_019.jpg,giraffe,0.8819,1,giraffe 0.88,giraffe
+70,P_giraffe_020.jpg,giraffe,0.8642,1,giraffe 0.86,giraffe
+71,P_giraffe_021.jpg,,,0,,
+72,P_giraffe_022.jpg,giraffe,0.8618,1,giraffe 0.86,giraffe
+73,P_giraffe_023.jpg,giraffe,0.8033,1,giraffe 0.80,giraffe
+74,P_giraffe_024.jpg,,,0,,
+75,P_giraffe_025.jpg,giraffe,0.7864,1,giraffe 0.79,giraffe
+76,P_giraffe_026.jpg,giraffe,0.8552,1,giraffe 0.86,giraffe
+77,P_giraffe_027.jpg,giraffe,0.8605,1,giraffe 0.86,giraffe
+78,P_giraffe_028.jpg,,,0,,
+79,P_giraffe_029.jpg,giraffe,0.8221,1,giraffe 0.82,giraffe
+80,P_giraffe_030.jpg,,,0,,
+81,P_giraffe_031.jpg,giraffe,0.8406,1,giraffe 0.84,giraffe
+82,P_giraffe_032.jpg,giraffe,0.8445,1,giraffe 0.84,giraffe
+83,P_giraffe_033.jpg,giraffe,0.8661,1,giraffe 0.87,giraffe
+84,P_giraffe_034.jpg,giraffe,0.8552,1,giraffe 0.86,giraffe
+85,P_giraffe_035.jpg,giraffe,0.8454,1,giraffe 0.85,giraffe
+86,P_giraffe_036.jpg,giraffe,0.8829,1,giraffe 0.88,giraffe
+87,P_giraffe_037.jpg,giraffe,0.8206,1,giraffe 0.82,giraffe
+88,P_giraffe_038.jpg,giraffe,0.7890,2,giraffe 0.79; giraffe 0.51,giraffe
+89,P_giraffe_039.jpg,giraffe,0.7935,1,giraffe 0.79,giraffe
+90,P_giraffe_040.jpg,giraffe,0.9165,1,giraffe 0.92,giraffe
+91,P_giraffe_041.jpg,giraffe,0.7717,1,giraffe 0.77,giraffe
+92,P_giraffe_042.jpg,giraffe,0.8777,1,giraffe 0.88,giraffe
+93,P_giraffe_043.jpg,giraffe,0.6153,1,giraffe 0.62,giraffe
+94,P_giraffe_044.jpg,giraffe,0.8716,1,giraffe 0.87,giraffe
+95,P_giraffe_045.jpg,giraffe,0.8723,1,giraffe 0.87,giraffe
+96,P_giraffe_046.jpg,giraffe,0.7819,1,giraffe 0.78,giraffe
+97,P_giraffe_047.jpg,,,0,,
+98,P_giraffe_048.jpg,giraffe,0.8444,1,giraffe 0.84,giraffe
+99,P_giraffe_049.jpg,giraffe,0.8335,1,giraffe 0.83,giraffe
+100,P_giraffe_050.jpg,giraffe,0.8327,1,giraffe 0.83,giraffe
+101,P_zebra_001.jpg,zebra,0.8995,1,zebra 0.90,zebra
+102,P_zebra_002.jpg,zebra,0.9167,1,zebra 0.92,zebra
+103,P_zebra_003.jpg,zebra,0.8911,1,zebra 0.89,zebra
+104,P_zebra_004.jpg,zebra,0.7941,1,zebra 0.79,zebra
+105,P_zebra_005.jpg,zebra,0.9005,1,zebra 0.90,zebra
+106,P_zebra_006.jpg,zebra,0.9367,3,zebra 0.94; zebra 0.93; zebra 0.91,zebra
+107,P_zebra_007.jpg,zebra,0.8964,1,zebra 0.90,zebra
+108,P_zebra_008.jpg,zebra,0.7140,1,zebra 0.71,zebra
+109,P_zebra_009.jpg,zebra,0.8938,1,zebra 0.89,zebra
+110,P_zebra_010.jpg,zebra,0.8142,1,zebra 0.81,zebra
+111,P_zebra_011.jpg,zebra,0.8124,1,zebra 0.81,zebra
+112,P_zebra_012.jpg,zebra,0.9251,1,zebra 0.93,zebra
+113,P_zebra_013.jpg,zebra,0.8323,1,zebra 0.83,zebra
+114,P_zebra_014.jpg,zebra,0.9124,1,zebra 0.91,zebra
+115,P_zebra_015.jpg,elephant,0.5465,1,elephant 0.55,elephant
+116,P_zebra_016.jpg,zebra,0.6071,2,zebra 0.61; tiger 0.53,zebra
+117,P_zebra_017.jpg,zebra,0.8908,1,zebra 0.89,zebra
+118,P_zebra_018.jpg,zebra,0.8020,2,zebra 0.80; zebra 0.73,zebra
+119,P_zebra_019.jpg,zebra,0.8829,1,zebra 0.88,zebra
+120,P_zebra_020.jpg,zebra,0.5793,1,zebra 0.58,zebra
+121,P_zebra_021.jpg,zebra,0.9368,1,zebra 0.94,zebra
+122,P_zebra_022.jpg,,,0,,
+123,P_zebra_023.jpg,zebra,0.9199,1,zebra 0.92,zebra
+124,P_zebra_024.jpg,tiger,0.6604,1,tiger 0.66,tiger
+125,P_zebra_025.jpg,tiger,0.6941,1,tiger 0.69,tiger
+126,P_zebra_026.jpg,tiger,0.5914,1,tiger 0.59,tiger
+127,P_zebra_027.jpg,tiger,0.7154,1,tiger 0.72,tiger
+128,P_zebra_028.jpg,zebra,0.5145,1,zebra 0.51,zebra
+129,P_zebra_029.jpg,,,0,,
+130,P_zebra_030.jpg,tiger,0.7150,1,tiger 0.72,tiger
+131,P_zebra_031.jpg,zebra,0.5558,1,zebra 0.56,zebra
+132,P_zebra_032.jpg,,,0,,
+133,P_zebra_033.jpg,zebra,0.8617,1,zebra 0.86,zebra
+134,P_zebra_034.jpg,zebra,0.8043,1,zebra 0.80,zebra
+135,P_zebra_035.jpg,zebra,0.7509,1,zebra 0.75,zebra
+136,P_zebra_036.jpg,zebra,0.9040,1,zebra 0.90,zebra
+137,P_zebra_037.jpg,zebra,0.8730,1,zebra 0.87,zebra
+138,P_zebra_038.jpg,zebra,0.9024,6,zebra 0.90; zebra 0.89; zebra 0.85; zebra 0.74; zebra 0.68; zebra 0.56,zebra
+139,P_zebra_039.jpg,zebra,0.8528,1,zebra 0.85,zebra
+140,P_zebra_040.jpg,zebra,0.8485,15,zebra 0.85; zebra 0.84; zebra 0.82; zebra 0.79; zebra 0.77; zebra 0.75; zebra 0.69; zebra 0.67; zebra 0.67; zebra 0.66; zebra 0.63; zebra 0.57; zebra 0.56; zebra 0.55; zebra 0.51,zebra
+141,P_zebra_041.jpg,tiger,0.8187,1,tiger 0.82,tiger
+142,P_zebra_042.jpg,zebra,0.9179,9,zebra 0.92; zebra 0.91; zebra 0.91; zebra 0.88; zebra 0.84; zebra 0.82; zebra 0.69; zebra 0.60; zebra 0.55,zebra
+143,P_zebra_043.jpg,zebra,0.9255,1,zebra 0.93,zebra
+144,P_zebra_044.jpg,tiger,0.8708,1,tiger 0.87,tiger
+145,P_zebra_045.jpg,zebra,0.8044,1,zebra 0.80,zebra
+146,P_zebra_046.jpg,zebra,0.7064,1,zebra 0.71,zebra
+147,P_zebra_047.jpg,zebra,0.8987,1,zebra 0.90,zebra
+148,P_zebra_048.jpg,zebra,0.9006,1,zebra 0.90,zebra
+149,P_zebra_049.jpg,zebra,0.9077,12,zebra 0.91; zebra 0.88; zebra 0.86; zebra 0.85; zebra 0.83; zebra 0.78; zebra 0.72; zebra 0.71; zebra 0.71; zebra 0.66; zebra 0.62; zebra 0.59,zebra
+150,P_zebra_050.jpg,,,0,,
+151,P_tiger_001.jpg,tiger,0.7134,1,tiger 0.71,tiger
+152,P_tiger_002.jpg,tiger,0.8356,1,tiger 0.84,tiger
+153,P_tiger_003.jpg,tiger,0.5519,1,tiger 0.55,tiger
+154,P_tiger_004.jpg,tiger,0.8157,1,tiger 0.82,tiger
+155,P_tiger_005.jpg,tiger,0.6447,1,tiger 0.64,tiger
+156,P_tiger_006.jpg,tiger,0.8390,1,tiger 0.84,tiger
+157,P_tiger_007.jpg,zebra,0.8857,1,zebra 0.89,zebra
+158,P_tiger_008.jpg,tiger,0.7307,1,tiger 0.73,tiger
+159,P_tiger_009.jpg,tiger,0.8320,1,tiger 0.83,tiger
+160,P_tiger_010.jpg,tiger,0.8747,1,tiger 0.87,tiger
+161,P_tiger_011.jpg,tiger,0.7114,1,tiger 0.71,tiger
+162,P_tiger_012.jpg,giraffe,0.8710,1,giraffe 0.87,giraffe
+163,P_tiger_013.jpg,giraffe,0.6842,1,giraffe 0.68,giraffe
+164,P_tiger_014.jpg,giraffe,0.8095,1,giraffe 0.81,giraffe
+165,P_tiger_015.jpg,tiger,0.7490,1,tiger 0.75,tiger
+166,P_tiger_016.jpg,,,0,,
+167,P_tiger_017.jpg,giraffe,0.7885,1,giraffe 0.79,giraffe
+168,P_tiger_018.jpg,tiger,0.8182,1,tiger 0.82,tiger
+169,P_tiger_019.jpg,,,0,,
+170,P_tiger_020.jpg,,,0,,
+171,P_tiger_021.jpg,,,0,,
+172,P_tiger_022.jpg,tiger,0.7444,1,tiger 0.74,tiger
+173,P_tiger_023.jpg,tiger,0.5770,1,tiger 0.58,tiger
+174,P_tiger_024.jpg,zebra,0.5636,1,zebra 0.56,zebra
+175,P_tiger_025.jpg,tiger,0.7811,1,tiger 0.78,tiger
+176,P_tiger_026.jpg,tiger,0.6746,2,tiger 0.67; tiger 0.58,tiger
+177,P_tiger_027.jpg,tiger,0.5572,1,tiger 0.56,tiger
+178,P_tiger_028.jpg,tiger,0.7392,1,tiger 0.74,tiger
+179,P_tiger_029.jpg,giraffe,0.6361,1,giraffe 0.64,giraffe
+180,P_tiger_030.jpg,tiger,0.6818,1,tiger 0.68,tiger
+181,P_tiger_031.jpg,tiger,0.7382,1,tiger 0.74,tiger
+182,P_tiger_032.jpg,tiger,0.7942,1,tiger 0.79,tiger
+183,P_tiger_033.jpg,,,0,,
+184,P_tiger_034.jpg,tiger,0.7746,1,tiger 0.77,tiger
+185,P_tiger_035.jpg,,,0,,
+186,P_tiger_036.jpg,,,0,,
+187,P_tiger_037.jpg,tiger,0.7212,1,tiger 0.72,tiger
+188,P_tiger_038.jpg,tiger,0.8123,1,tiger 0.81,tiger
+189,P_tiger_039.jpg,tiger,0.7962,2,tiger 0.80; tiger 0.69,tiger
+190,P_tiger_040.jpg,tiger,0.8295,1,tiger 0.83,tiger
+191,P_tiger_041.jpg,tiger,0.8163,1,tiger 0.82,tiger
+192,P_tiger_042.jpg,tiger,0.7920,1,tiger 0.79,tiger
+193,P_tiger_043.jpg,tiger,0.8651,1,tiger 0.87,tiger
+194,P_tiger_044.jpg,tiger,0.5751,1,tiger 0.58,tiger
+195,P_tiger_045.jpg,tiger,0.7114,1,tiger 0.71,tiger
+196,P_tiger_046.jpg,tiger,0.7626,1,tiger 0.76,tiger
+197,P_tiger_047.jpg,tiger,0.7722,1,tiger 0.77,tiger
+198,P_tiger_048.jpg,tiger,0.5798,1,tiger 0.58,tiger
+199,P_tiger_049.jpg,tiger,0.8267,1,tiger 0.83,tiger
+200,P_tiger_050.jpg,tiger,0.7429,1,tiger 0.74,tiger
+201,P_rhinoceros_001.jpg,elephant,0.7516,1,elephant 0.75,elephant
+202,P_rhinoceros_002.jpg,rhinoceros,0.6021,1,rhinoceros 0.60,rhinoceros
+203,P_rhinoceros_003.jpg,tiger,0.7530,1,tiger 0.75,tiger
+204,P_rhinoceros_004.jpg,elephant,0.8319,1,elephant 0.83,elephant
+205,P_rhinoceros_005.jpg,,,0,,
+206,P_rhinoceros_006.jpg,elephant,0.8291,1,elephant 0.83,elephant
+207,P_rhinoceros_007.jpg,,,0,,
+208,P_rhinoceros_008.jpg,,,0,,
+209,P_rhinoceros_009.jpg,tiger,0.7870,1,tiger 0.79,tiger
+210,P_rhinoceros_010.jpg,,,0,,
+211,P_rhinoceros_011.jpg,giraffe,0.8159,1,giraffe 0.82,giraffe
+212,P_rhinoceros_012.jpg,elephant,0.8549,1,elephant 0.85,elephant
+213,P_rhinoceros_013.jpg,,,0,,
+214,P_rhinoceros_014.jpg,giraffe,0.7063,1,giraffe 0.71,giraffe
+215,P_rhinoceros_015.jpg,elephant,0.7972,1,elephant 0.80,elephant
+216,P_rhinoceros_016.jpg,rhinoceros,0.5268,1,rhinoceros 0.53,rhinoceros
+217,P_rhinoceros_017.jpg,elephant,0.7775,1,elephant 0.78,elephant
+218,P_rhinoceros_018.jpg,rhinoceros,0.7666,1,rhinoceros 0.77,rhinoceros
+219,P_rhinoceros_019.jpg,rhinoceros,0.7341,1,rhinoceros 0.73,rhinoceros
+220,P_rhinoceros_020.jpg,,,0,,
+221,P_rhinoceros_021.jpg,elephant,0.6949,1,elephant 0.69,elephant
+222,P_rhinoceros_022.jpg,,,0,,
+223,P_rhinoceros_023.jpg,elephant,0.5760,1,elephant 0.58,elephant
+224,P_rhinoceros_024.jpg,giraffe,0.7726,1,giraffe 0.77,giraffe
+225,P_rhinoceros_025.jpg,,,0,,
+226,P_rhinoceros_026.jpg,,,0,,
+227,P_rhinoceros_027.jpg,,,0,,
+228,P_rhinoceros_028.jpg,elephant,0.6892,1,elephant 0.69,elephant
+229,P_rhinoceros_029.jpg,,,0,,
+230,P_rhinoceros_030.jpg,,,0,,
+231,P_rhinoceros_031.jpg,giraffe,0.6928,1,giraffe 0.69,giraffe
+232,P_rhinoceros_032.jpg,,,0,,
+233,P_rhinoceros_033.jpg,tiger,0.6247,1,tiger 0.62,tiger
+234,P_rhinoceros_034.jpg,tiger,0.6373,1,tiger 0.64,tiger
+235,P_rhinoceros_035.jpg,,,0,,
+236,P_rhinoceros_036.jpg,elephant,0.7630,1,elephant 0.76,elephant
+237,P_rhinoceros_037.jpg,tiger,0.6163,1,tiger 0.62,tiger
+238,P_rhinoceros_038.jpg,tiger,0.6695,1,tiger 0.67,tiger
+239,P_rhinoceros_039.jpg,elephant,0.6522,1,elephant 0.65,elephant
+240,P_rhinoceros_040.jpg,,,0,,
+241,P_rhinoceros_041.jpg,,,0,,
+242,P_rhinoceros_042.jpg,,,0,,
+243,P_rhinoceros_043.jpg,,,0,,
+244,P_rhinoceros_044.jpg,elephant,0.5643,1,elephant 0.56,elephant
+245,P_rhinoceros_045.jpg,elephant,0.5858,1,elephant 0.59,elephant
+246,P_rhinoceros_046.jpg,elephant,0.5795,1,elephant 0.58,elephant
+247,P_rhinoceros_047.jpg,,,0,,
+248,P_rhinoceros_048.jpg,,,0,,
+249,P_rhinoceros_049.jpg,rhinoceros,0.6762,1,rhinoceros 0.68,rhinoceros
+250,P_rhinoceros_050.jpg,,,0,,
+251,N_vegetasi_001.jpg,,,0,,
+252,N_vegetasi_002.jpg,,,0,,
+253,N_vegetasi_003.jpg,,,0,,
+254,N_vegetasi_004.jpg,,,0,,
+255,N_vegetasi_005.jpg,,,0,,
+256,N_vegetasi_006.jpg,,,0,,
+257,N_vegetasi_007.jpg,,,0,,
+258,N_vegetasi_008.jpg,,,0,,
+259,N_vegetasi_009.jpg,,,0,,
+260,N_vegetasi_010.jpg,,,0,,
+261,N_vegetasi_011.jpg,,,0,,
+262,N_vegetasi_012.jpg,,,0,,
+263,N_vegetasi_013.jpg,,,0,,
+264,N_vegetasi_014.jpg,,,0,,
+265,N_vegetasi_015.jpg,,,0,,
+266,N_vegetasi_016.jpg,,,0,,
+267,N_vegetasi_017.jpg,,,0,,
+268,N_vegetasi_018.jpg,,,0,,
+269,N_vegetasi_019.jpg,,,0,,
+270,N_vegetasi_020.jpg,,,0,,
+271,N_vegetasi_021.jpg,,,0,,
+272,N_vegetasi_022.jpg,,,0,,
+273,N_vegetasi_023.jpg,,,0,,
+274,N_vegetasi_024.jpg,,,0,,
+275,N_vegetasi_025.jpg,,,0,,
+276,N_vegetasi_026.jpg,,,0,,
+277,N_vegetasi_027.jpg,elephant,0.6231,1,elephant 0.62,elephant
+278,N_vegetasi_028.jpg,,,0,,
+279,N_vegetasi_029.jpg,,,0,,
+280,N_vegetasi_030.jpg,,,0,,
+281,N_vegetasi_031.jpg,,,0,,
+282,N_vegetasi_032.jpg,,,0,,
+283,N_vegetasi_033.jpg,,,0,,
+284,N_vegetasi_034.jpg,giraffe,0.7682,2,giraffe 0.77; giraffe 0.61,giraffe
+285,N_vegetasi_035.jpg,,,0,,
+286,N_vegetasi_036.jpg,,,0,,
+287,N_vegetasi_037.jpg,,,0,,
+288,N_vegetasi_038.jpg,giraffe,0.5884,1,giraffe 0.59,giraffe
+289,N_vegetasi_039.jpg,,,0,,
+290,N_vegetasi_040.jpg,,,0,,
+291,N_vegetasi_041.jpg,,,0,,
+292,N_vegetasi_042.jpg,,,0,,
+293,N_vegetasi_043.jpg,,,0,,
+294,N_vegetasi_044.jpg,,,0,,
+295,N_vegetasi_045.jpg,,,0,,
+296,N_vegetasi_046.jpg,,,0,,
+297,N_vegetasi_047.jpg,,,0,,
+298,N_vegetasi_048.jpg,,,0,,
+299,N_vegetasi_049.jpg,,,0,,
+300,N_vegetasi_050.jpg,,,0,,
+301,N_vegetasi_051.jpg,,,0,,
+302,N_vegetasi_052.jpg,,,0,,
+303,N_vegetasi_053.jpg,,,0,,
+304,N_vegetasi_054.jpg,,,0,,
+305,N_vegetasi_055.jpg,elephant,0.7049,2,elephant 0.70; elephant 0.65,elephant
+306,N_vegetasi_056.jpg,,,0,,
+307,N_vegetasi_057.jpg,,,0,,
+308,N_vegetasi_058.jpg,,,0,,
+309,N_vegetasi_059.jpg,,,0,,
+310,N_vegetasi_060.jpg,giraffe,0.7818,1,giraffe 0.78,giraffe
+311,N_vegetasi_061.jpg,,,0,,
+312,N_vegetasi_062.jpg,,,0,,
+313,N_vegetasi_063.jpg,,,0,,
+314,N_vegetasi_064.jpg,,,0,,
+315,N_vegetasi_065.jpg,,,0,,
+316,N_vegetasi_066.jpg,,,0,,
+317,N_vegetasi_067.jpg,,,0,,
+318,N_vegetasi_068.jpg,,,0,,
+319,N_vegetasi_069.jpg,,,0,,
+320,N_vegetasi_070.jpg,,,0,,
+321,N_vegetasi_071.jpg,,,0,,
+322,N_vegetasi_072.jpg,,,0,,
+323,N_vegetasi_073.jpg,,,0,,
+324,N_vegetasi_074.jpg,,,0,,
+325,N_vegetasi_075.jpg,,,0,,
+326,N_vegetasi_076.jpg,giraffe,0.5747,1,giraffe 0.57,giraffe
+327,N_vegetasi_077.jpg,,,0,,
+328,N_vegetasi_078.jpg,,,0,,
+329,N_vegetasi_079.jpg,giraffe,0.5777,1,giraffe 0.58,giraffe
+330,N_vegetasi_080.jpg,,,0,,
+331,N_vegetasi_081.jpg,,,0,,
+332,N_vegetasi_082.jpg,,,0,,
+333,N_vegetasi_083.jpg,,,0,,
+334,N_vegetasi_084.jpg,,,0,,
+335,N_vegetasi_085.jpg,,,0,,
+336,N_vegetasi_086.jpg,elephant,0.5023,1,elephant 0.50,elephant
+337,N_vegetasi_087.jpg,,,0,,
+338,N_vegetasi_088.jpg,,,0,,
+339,N_vegetasi_089.jpg,elephant,0.8432,1,elephant 0.84,elephant
+340,N_vegetasi_090.jpg,,,0,,
+341,N_vegetasi_091.jpg,,,0,,
+342,N_vegetasi_092.jpg,,,0,,
+343,N_vegetasi_093.jpg,elephant,0.5885,1,elephant 0.59,elephant
+344,N_vegetasi_094.jpg,,,0,,
+345,N_vegetasi_095.jpg,,,0,,
+346,N_vegetasi_096.jpg,,,0,,
+347,N_vegetasi_097.jpg,,,0,,
+348,N_vegetasi_098.jpg,,,0,,
+349,N_vegetasi_099.jpg,,,0,,
+350,N_vegetasi_100.jpg,,,0,,
+351,N_hewan_lain_001.jpg,elephant,0.7551,1,elephant 0.76,elephant
+352,N_hewan_lain_002.jpg,elephant,0.8883,1,elephant 0.89,elephant
+353,N_hewan_lain_003.jpg,giraffe,0.6229,1,giraffe 0.62,giraffe
+354,N_hewan_lain_004.jpg,giraffe,0.8170,1,giraffe 0.82,giraffe
+355,N_hewan_lain_005.jpg,giraffe,0.8182,1,giraffe 0.82,giraffe
+356,N_hewan_lain_006.jpg,giraffe,0.7304,1,giraffe 0.73,giraffe
+357,N_hewan_lain_007.jpg,giraffe,0.7924,1,giraffe 0.79,giraffe
+358,N_hewan_lain_008.jpg,giraffe,0.8498,1,giraffe 0.85,giraffe
+359,N_hewan_lain_009.jpg,giraffe,0.8808,1,giraffe 0.88,giraffe
+360,N_hewan_lain_010.jpg,giraffe,0.6695,1,giraffe 0.67,giraffe
+361,N_hewan_lain_011.jpg,zebra,0.7765,1,zebra 0.78,zebra
+362,N_hewan_lain_012.jpg,,,0,,
+363,N_hewan_lain_013.jpg,elephant,0.8419,1,elephant 0.84,elephant
+364,N_hewan_lain_014.jpg,giraffe,0.8109,1,giraffe 0.81,giraffe
+365,N_hewan_lain_015.jpg,,,0,,
+366,N_hewan_lain_016.jpg,elephant,0.7182,1,elephant 0.72,elephant
+367,N_hewan_lain_017.jpg,elephant,0.7201,1,elephant 0.72,elephant
+368,N_hewan_lain_018.jpg,,,0,,
+369,N_hewan_lain_019.jpg,,,0,,
+370,N_hewan_lain_020.jpg,,,0,,
+371,N_hewan_lain_021.jpg,elephant,0.7643,1,elephant 0.76,elephant
+372,N_hewan_lain_022.jpg,elephant,0.6446,1,elephant 0.64,elephant
+373,N_hewan_lain_023.jpg,,,0,,
+374,N_hewan_lain_024.jpg,giraffe,0.7646,1,giraffe 0.76,giraffe
+375,N_hewan_lain_025.jpg,elephant,0.8629,1,elephant 0.86,elephant
+376,N_hewan_lain_026.jpg,elephant,0.8624,2,elephant 0.86; elephant 0.82,elephant
+377,N_hewan_lain_027.jpg,giraffe,0.6007,1,giraffe 0.60,giraffe
+378,N_hewan_lain_028.jpg,elephant,0.6402,1,elephant 0.64,elephant
+379,N_hewan_lain_029.jpg,,,0,,
+380,N_hewan_lain_030.jpg,,,0,,
+381,N_hewan_lain_031.jpg,giraffe,0.7367,1,giraffe 0.74,giraffe
+382,N_hewan_lain_032.jpg,,,0,,
+383,N_hewan_lain_033.jpg,,,0,,
+384,N_hewan_lain_034.jpg,tiger,0.5615,1,tiger 0.56,tiger
+385,N_hewan_lain_035.jpg,,,0,,
+386,N_hewan_lain_036.jpg,tiger,0.6227,1,tiger 0.62,tiger
+387,N_hewan_lain_037.jpg,,,0,,
+388,N_hewan_lain_038.jpg,elephant,0.7318,1,elephant 0.73,elephant
+389,N_hewan_lain_039.jpg,giraffe,0.8361,1,giraffe 0.84,giraffe
+390,N_hewan_lain_040.jpg,elephant,0.6624,1,elephant 0.66,elephant
+391,N_hewan_lain_041.jpg,,,0,,
+392,N_hewan_lain_042.jpg,tiger,0.6982,2,tiger 0.70; tiger 0.69,tiger
+393,N_hewan_lain_043.jpg,giraffe,0.8474,1,giraffe 0.85,giraffe
+394,N_hewan_lain_044.jpg,tiger,0.5927,1,tiger 0.59,tiger
+395,N_hewan_lain_045.jpg,,,0,,
+396,N_hewan_lain_046.jpg,,,0,,
+397,N_hewan_lain_047.jpg,elephant,0.7041,1,elephant 0.70,elephant
+398,N_hewan_lain_048.jpg,,,0,,
+399,N_hewan_lain_049.jpg,,,0,,
+400,N_hewan_lain_050.jpg,,,0,,
+401,N_hewan_lain_051.jpg,tiger,0.6922,2,tiger 0.69; giraffe 0.69,tiger
+402,N_hewan_lain_052.jpg,giraffe,0.8723,1,giraffe 0.87,giraffe
+403,N_hewan_lain_053.jpg,,,0,,
+404,N_hewan_lain_054.jpg,,,0,,
+405,N_hewan_lain_055.jpg,zebra,0.9533,1,zebra 0.95,zebra
+406,N_hewan_lain_056.jpg,,,0,,
+407,N_hewan_lain_057.jpg,elephant,0.5717,1,elephant 0.57,elephant
+408,N_hewan_lain_058.jpg,tiger,0.7708,4,tiger 0.77; tiger 0.63; tiger 0.59; tiger 0.57,tiger
+409,N_hewan_lain_059.jpg,rhinoceros,0.5345,1,rhinoceros 0.53,rhinoceros
+410,N_hewan_lain_060.jpg,,,0,,
+411,N_hewan_lain_061.jpg,giraffe,0.5210,1,giraffe 0.52,giraffe
+412,N_hewan_lain_062.jpg,elephant,0.8360,2,elephant 0.84; elephant 0.79,elephant
+413,N_hewan_lain_063.jpg,giraffe,0.6682,1,giraffe 0.67,giraffe
+414,N_hewan_lain_064.jpg,,,0,,
+415,N_hewan_lain_065.jpg,elephant,0.8486,1,elephant 0.85,elephant
+416,N_hewan_lain_066.jpg,,,0,,
+417,N_hewan_lain_067.jpg,giraffe,0.6719,2,giraffe 0.67; tiger 0.56,giraffe
+418,N_hewan_lain_068.jpg,,,0,,
+419,N_hewan_lain_069.jpg,elephant,0.5596,1,elephant 0.56,elephant
+420,N_hewan_lain_070.jpg,giraffe,0.6910,1,giraffe 0.69,giraffe
+421,N_hewan_lain_071.jpg,,,0,,
+422,N_hewan_lain_072.jpg,,,0,,
+423,N_hewan_lain_073.jpg,,,0,,
+424,N_hewan_lain_074.jpg,,,0,,
+425,N_hewan_lain_075.jpg,elephant,0.8003,1,elephant 0.80,elephant
+426,N_hewan_lain_076.jpg,giraffe,0.6977,1,giraffe 0.70,giraffe
+427,N_hewan_lain_077.jpg,giraffe,0.8837,1,giraffe 0.88,giraffe
+428,N_hewan_lain_078.jpg,,,0,,
+429,N_hewan_lain_079.jpg,,,0,,
+430,N_hewan_lain_080.jpg,elephant,0.5666,1,elephant 0.57,elephant
+431,N_hewan_lain_081.jpg,giraffe,0.6562,1,giraffe 0.66,giraffe
+432,N_hewan_lain_082.jpg,,,0,,
+433,N_hewan_lain_083.jpg,elephant,0.5343,1,elephant 0.53,elephant
+434,N_hewan_lain_084.jpg,giraffe,0.8123,1,giraffe 0.81,giraffe
+435,N_hewan_lain_085.jpg,giraffe,0.8295,1,giraffe 0.83,giraffe
+436,N_hewan_lain_086.jpg,tiger,0.7628,2,tiger 0.76; giraffe 0.57,tiger
+437,N_hewan_lain_087.jpg,giraffe,0.7471,1,giraffe 0.75,giraffe
+438,N_hewan_lain_088.jpg,,,0,,
+439,N_hewan_lain_089.jpg,giraffe,0.5883,1,giraffe 0.59,giraffe
+440,N_hewan_lain_090.jpg,giraffe,0.8379,1,giraffe 0.84,giraffe
+441,N_hewan_lain_091.jpg,giraffe,0.5724,2,giraffe 0.57; giraffe 0.50,giraffe
+442,N_hewan_lain_092.jpg,giraffe,0.6906,1,giraffe 0.69,giraffe
+443,N_hewan_lain_093.jpg,rhinoceros,0.7163,1,rhinoceros 0.72,rhinoceros
+444,N_hewan_lain_094.jpg,giraffe,0.6953,1,giraffe 0.70,giraffe
+445,N_hewan_lain_095.jpg,tiger,0.6466,2,tiger 0.65; tiger 0.59,tiger
+446,N_hewan_lain_096.jpg,,,0,,
+447,N_hewan_lain_097.jpg,tiger,0.6810,1,tiger 0.68,tiger
+448,N_hewan_lain_098.jpg,giraffe,0.6016,1,giraffe 0.60,giraffe
+449,N_hewan_lain_099.jpg,,,0,,
+450,N_hewan_lain_100.jpg,giraffe,0.7205,1,giraffe 0.72,giraffe
+451,N_objek_001.jpg,,,0,,
+452,N_objek_002.jpg,,,0,,
+453,N_objek_003.jpg,,,0,,
+454,N_objek_004.jpg,elephant,0.7643,1,elephant 0.76,elephant
+455,N_objek_005.jpg,,,0,,
+456,N_objek_006.jpg,,,0,,
+457,N_objek_007.jpg,,,0,,
+458,N_objek_008.jpg,tiger,0.5183,1,tiger 0.52,tiger
+459,N_objek_009.jpg,tiger,0.7601,2,tiger 0.76; tiger 0.61,tiger
+460,N_objek_010.jpg,,,0,,
+461,N_objek_011.jpg,,,0,,
+462,N_objek_012.jpg,,,0,,
+463,N_objek_013.jpg,,,0,,
+464,N_objek_014.jpg,,,0,,
+465,N_objek_015.jpg,,,0,,
+466,N_objek_016.jpg,elephant,0.5732,1,elephant 0.57,elephant
+467,N_objek_017.jpg,,,0,,
+468,N_objek_018.jpg,,,0,,
+469,N_objek_019.jpg,,,0,,
+470,N_objek_020.jpg,,,0,,
+471,N_objek_021.jpg,,,0,,
+472,N_objek_022.jpg,,,0,,
+473,N_objek_023.jpg,,,0,,
+474,N_objek_024.jpg,,,0,,
+475,N_objek_025.jpg,,,0,,
+476,N_objek_026.jpg,,,0,,
+477,N_objek_027.jpg,,,0,,
+478,N_objek_028.jpg,,,0,,
+479,N_objek_029.jpg,,,0,,
+480,N_objek_030.jpg,,,0,,
+481,N_objek_031.jpg,,,0,,
+482,N_objek_032.jpg,,,0,,
+483,N_objek_033.jpg,,,0,,
+484,N_objek_034.jpg,,,0,,
+485,N_objek_035.jpg,,,0,,
+486,N_objek_036.jpg,zebra,0.6854,1,zebra 0.69,zebra
+487,N_objek_037.jpg,,,0,,
+488,N_objek_038.jpg,,,0,,
+489,N_objek_039.jpg,,,0,,
+490,N_objek_040.jpg,,,0,,
+491,N_objek_041.jpg,,,0,,
+492,N_objek_042.jpg,,,0,,
+493,N_objek_043.jpg,,,0,,
+494,N_objek_044.jpg,,,0,,
+495,N_objek_045.jpg,,,0,,
+496,N_objek_046.jpg,,,0,,
+497,N_objek_047.jpg,,,0,,
+498,N_objek_048.jpg,,,0,,
+499,N_objek_049.jpg,,,0,,
+500,N_objek_050.jpg,,,0,,

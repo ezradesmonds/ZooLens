@@ -63,3 +63,17 @@ Uji statistik: uji Fisher satu sisi sesuai arah dugaan, batas p < 0,05. Jumlah s
 
 Bagian H1 tentang confidence ("turun sampai di bawah 0,50") dilaporkan terpisah: rata-rata confidence
 deteksi benar pada Occlusion berat dibanding Full.
+
+## Adendum 1 Desember 2026: model 6 kelas (cand5)
+
+Ditulis sebelum cand5 dijalankan pada subset ini. Subset, kondisi visual (`ml/uji500/kondisi_final.csv`),
+dan kriteria H1-H4 di atas **tidak berubah**. Yang ditambahkan hanya cara membaca kelas ke-6.
+
+- Model: `T3_W6_cand5_yolo11s_adamw_lr001` (YOLO11s, 6 kelas, dilatih Bryan pada dataset v3), confidence >= 0,5,
+  `imgsz` bawaan. Pembanding: cand1 dengan kondisi visual yang sama (hasil di `ml/uji500/ringkasan_uji500.md`).
+- `non_class` berarti "bukan satwa target", jadi deteksi `non_class` **diabaikan**: kelas prediksi foto =
+  deteksi satwa target (kelas 0-4) dengan confidence tertinggi. Foto yang hanya punya deteksi `non_class`
+  dihitung "tidak ada deteksi" (positif -> FN tidak terdeteksi, negatif -> TN).
+- Dilaporkan terpisah, tidak dipakai untuk TP/FN/FP/TN: (a) berapa foto yang deteksi teratasnya `non_class`
+  (perilaku bila aplikasi menampilkan deteksi teratas apa adanya), (b) hasil pada confidence 0,45 sesuai saran
+  laporan Bryan untuk produksi (0,45-0,50).

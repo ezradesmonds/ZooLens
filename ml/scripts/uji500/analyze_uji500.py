@@ -17,6 +17,8 @@ ap.add_argument('--manifest', required=True); ap.add_argument('--pred', required
 ap.add_argument('--out', required=True); ap.add_argument('--kondisi')
 ap.add_argument('--xlsx'); ap.add_argument('--xlsx-out'); ap.add_argument('--penilai', default='Joseph')
 ap.add_argument('--catatan-kondisi', default='')
+ap.add_argument('--model-name', default='W6_cand1_yolo11n_adamw_lr0005')
+ap.add_argument('--conf-label', default='0,5')
 a = ap.parse_args()
 
 pred = {r['file']: r for r in csv.DictReader(open(a.pred, encoding='utf-8'))}
@@ -59,7 +61,7 @@ def mean(v): return sum(v) / len(v) if v else float('nan')
 
 
 L = ['# Hasil Uji Ulang 500 Foto', '',
-     f'Model `W6_cand1_yolo11n_adamw_lr0005`, confidence >= 0,5. Foto dihitung: {len(rows)} ({len(pos)} positif, {len(neg)} negatif).',
+     f'Model `{a.model_name}`, confidence >= {a.conf_label}. Foto dihitung: {len(rows)} ({len(pos)} positif, {len(neg)} negatif).',
      f'Kondisi visual: {"hasil tinjauan (" + a.kondisi + ")" if a.kondisi else "penilaian awal dibantu AI, belum ditinjau anggota"}.', '',
      '## Ringkasan', '', '| Ukuran | Nilai |', '|---|---|',
      f'| TP / FN / FP / TN | {TP} / {FN} / {FP} / {TN} |',
