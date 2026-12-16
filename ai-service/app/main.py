@@ -30,6 +30,7 @@ ZOOLENS_CLASSES = {
     "jerapah": 1,
     "harimau": 3,
     "badak": 4,
+    "cartoon": 6,
 }
 
 CANONICAL_NAMES = {
@@ -39,6 +40,7 @@ CANONICAL_NAMES = {
     3: "tiger",
     4: "rhinoceros",
     5: "non_class",
+    6: "cartoon",
 }
 
 _model = None

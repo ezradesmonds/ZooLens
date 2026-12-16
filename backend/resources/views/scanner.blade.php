@@ -207,6 +207,14 @@
     /* Data factsheet ada di partials/factsheet.blade.php (dipakai bersama halaman History). */
     const { FACTS } = window.ZooFactsheet;
 
+    const DISPLAY_CLASSES = {
+        ...FACTS,
+        cartoon: {
+            name: 'Harimau kartun',
+            color: '#7c3aed',
+        },
+    };
+
     /* =====================================================================
      * ELEMEN
      * ===================================================================== */
@@ -393,7 +401,7 @@
         ctx.textBaseline = 'middle';
 
         dets.forEach((d) => {
-            const f = FACTS[d.class];
+            const f = DISPLAY_CLASSES[d.class];
             const x = d.bbox.x * W, y = d.bbox.y * H, w = d.bbox.width * W, h = d.bbox.height * H;
 
             ctx.strokeStyle = f.color;
@@ -480,7 +488,7 @@
         try {
             const data = CONFIG.USE_REAL_API ? await detectViaApi(currentBlob) : await detectDummy();
             const dets = (data.detections || [])
-                .filter((d) => d.confidence >= CONFIG.THRESHOLD && FACTS[d.class])
+                .filter((d) => d.confidence >= CONFIG.THRESHOLD && DISPLAY_CLASSES[d.class])
                 .sort((a, b) => b.confidence - a.confidence);
 
             drawBase();
@@ -497,16 +505,18 @@
             }
 
             dets.forEach((d) => {
-                const f = FACTS[d.class];
+                const f = DISPLAY_CLASSES[d.class];
                 const chip = document.createElement('span');
                 chip.className = 'inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1.5 text-sm font-semibold text-stone-700';
                 chip.innerHTML = '<i class="fa-solid fa-paw" style="color:' + f.color + '" aria-hidden="true"></i> ' + f.name + ' · ' + Math.round(d.confidence * 100) + '%';
                 el.detList.appendChild(chip);
             });
 
-            topDetection = dets[0];
-            show(el.btnOpenFact);
-            openFactsheet();
+            topDetection = dets.find((d) => FACTS[d.class]) ?? null;
+            if (topDetection) {
+                show(el.btnOpenFact);
+                openFactsheet();
+            }
         } catch (err) {
             if (err && err.code === 'no_animal_detected') {
                 showUnknown();
@@ -585,6 +595,7 @@
             2: 'zebra',
             3: 'tiger',
             4: 'rhinoceros',
+            6: 'cartoon',
         };
         const imgW = (data.image && data.image.width) || currentImg.naturalWidth;
         const imgH = (data.image && data.image.height) || currentImg.naturalHeight;

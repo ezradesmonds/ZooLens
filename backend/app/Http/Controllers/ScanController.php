@@ -70,6 +70,20 @@ class ScanController extends Controller
         $detections = [];
 
         foreach ($aiResult['detections'] as $detection) {
+
+            if ((int) $detection['class_id'] === 6) {
+                $detections[] = [
+                    'class_id' => 6,
+                    'confidence' => $detection['confidence'],
+                    'bbox' => $detection['bbox'],
+                    'animal' => null,
+                    'is_new_discovery' => false,
+                    'badge' => null,
+                ];
+
+                continue;
+            }
+
             $animal = $factsheets->findByClassId($detection['class_id']);
 
             if ($animal === null) {
