@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Railway menaruh proxy HTTPS di depan Laravel. Percayai header X-Forwarded-*
+        // agar Laravel tahu requestnya https (penting untuk CSRF, session, dan link).
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
