@@ -238,6 +238,7 @@
     let resultImage = null;
     let detecting = false;
     let lastErrorAction = null;
+    let lastGroups = [];
 
     /* =====================================================================
      * UTIL TAMPILAN
@@ -496,17 +497,33 @@
                 return;
             }
 
+            /* PERUBAHAN: satu chip + satu factsheet per JENIS satwa.
+             * dets sudah diurutkan dari confidence tertinggi, jadi kemunculan
+             * pertama tiap kelas adalah yang terbaik. */
+            const groups = [];
             dets.forEach((d) => {
-                const f = FACTS[d.class];
-                const chip = document.createElement('span');
-                chip.className = 'inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1.5 text-sm font-semibold text-stone-700';
-                chip.innerHTML = '<i class="fa-solid fa-paw" style="color:' + f.color + '" aria-hidden="true"></i> ' + f.name + ' · ' + Math.round(d.confidence * 100) + '%';
+                const g = groups.find((x) => x.class === d.class);
+                if (g) g.count += 1;
+                else groups.push({ class: d.class, confidence: d.confidence, count: 1 });
+            });
+
+                        groups.forEach((g, i) => {
+                const f = FACTS[g.class];
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.title = 'Lihat factsheet ' + f.name;
+                chip.className = 'inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-200';
+                chip.innerHTML = '<i class="fa-solid fa-paw" style="color:' + f.color + '" aria-hidden="true"></i> '
+                    + f.name + (g.count > 1 ? ' ×' + g.count : '') + ' · ' + Math.round(g.confidence * 100) + '%'
+                    + ' <i class="fa-solid fa-book-open text-xs text-stone-400" aria-hidden="true"></i>';
+                chip.addEventListener('click', () => openFactsheets(groups, i));
                 el.detList.appendChild(chip);
             });
 
-            topDetection = dets[0];
-            show(el.btnOpenFact);
-            openFactsheet();
+            topDetection = groups[0];
+            lastGroups = groups;
+            if (groups.length === 1) show(el.btnOpenFact); else hide(el.btnOpenFact);
+            openFactsheets(groups, 0);
         } catch (err) {
             if (err && err.code === 'no_animal_detected') {
                 showUnknown();
@@ -621,6 +638,15 @@
     function openFactsheet() {
         if (!topDetection) return;
         window.ZooFactsheet.open({ class: topDetection.class, confidence: topDetection.confidence, image: resultImage });
+    }
+
+    /* PERUBAHAN: buka factsheet untuk satu kelompok satwa tertentu (dipakai chip). */
+    function openFactsheets(groups, start) {
+        if (!groups || !groups.length) return;
+        window.ZooFactsheet.openMany(
+            groups.map((g) => ({ class: g.class, confidence: g.confidence, count: g.count, image: resultImage })),
+            start || 0
+        );
     }
 
     /* =====================================================================
